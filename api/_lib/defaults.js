@@ -15,6 +15,7 @@ export function buildDefaults() {
       photo: "",
       liveLabel: "",
       liveUrl: "",
+      regionDistrict: "",
       weatherPlace: "",
       weatherLat: "",
       weatherLon: "",

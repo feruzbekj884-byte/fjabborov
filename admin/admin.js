@@ -35,7 +35,7 @@ const SECTIONS = [
     { type: "object", path: "site", title: "Jonli efir, ob-havo, natijalar", fields: [
       F.text("liveLabel", "Jonli efir yozuvi (masalan: JONLI)"), F.url("liveUrl", "Jonli efir havolasi (bo'sh bo'lsa ko'rinmaydi)"),
       F.text("weatherPlace", "Ob-havo joyi (masalan: Xorazm v.)"), F.text("weatherLat", "Kenglik (latitude), masalan: 41.55"), F.text("weatherLon", "Uzunlik (longitude), masalan: 60.63"),
-      F.url("resultsUrl", "Olimpiada natijalari havolasi (Google Sheets, https://...)")] },
+      F.url("resultsUrl", "Olimpiada natijalari havolasi (Google Sheets, https://...)"), F.text("regionDistrict", "Hududiy natijalarda ajratib ko'rsatiladigan tuman (masalan: Tuproqqal'a)")] },
     { type: "object", path: "site.contacts", title: "Aloqa va ijtimoiy tarmoqlar", fields: [
       F.url("telegram", "Shaxsiy Telegram (https://t.me/...)"), F.url("telegramChannel", "Telegram kanal (https://t.me/...) — ochiq kanal postlari Yangiliklarda avtomatik chiqadi"), F.url("instagram", "Instagram havola"),
       F.url("facebook", "Facebook havola"), F.url("youtube", "YouTube havola"), F.text("phone", "Telefon"), F.text("email", "Email")] }

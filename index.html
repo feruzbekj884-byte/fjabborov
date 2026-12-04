@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/css/portal.css">
   <link rel="stylesheet" href="/css/photos.css">
   <link rel="stylesheet" href="/css/newyear.css">
+  <link rel="stylesheet" href="/css/hududiy.css">
   <script src="/js/newyear.js" defer></script>
 </head>
 <body>
@@ -59,6 +60,16 @@
           </div>
           <div class="hero-cards" id="heroCards"></div>
         </section>
+
+        <a class="hd-banner" href="#/hududiy" id="hdBanner">
+          <span class="hb-ic"><i class="fa-solid fa-ranking-star"></i></span>
+          <span class="hb-body">
+            <small>Xorazm viloyati · fan olimpiadasi</small>
+            <h2>Hududiy bosqich natijalari <span class="hb-new">YANGI</span></h2>
+            <p id="hdBannerSub">Barcha tumanlar kesimida natijalar, reyting va tahlil</p>
+          </span>
+          <span class="hb-go">Tahlilni ko'rish →</span>
+        </a>
 
         <a class="banner hidden" id="banner">
           <div class="banner-logo" data-logo></div>
@@ -206,6 +217,18 @@
     </div>
     <ol class="official-list" id="officialList"></ol>
     <p class="note" id="officialSource"></p>
+  </div>
+</section>
+
+<section class="view page-sec" id="hududiy" data-view="hududiy" hidden>
+  <div class="crumbs"><a href="#/">Bosh sahifa</a> / Hududiy bosqich natijalari</div>
+  <div class="sec-inner">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="fa-solid fa-ranking-star"></i> Xorazm viloyati · hududiy bosqich</span>
+      <h2>Hududiy bosqich natijalari</h2>
+      <p>Fan olimpiadasining hududiy (viloyat) bosqichi: har bir fan va sinf bo'yicha natijalar, barcha tumanlar kesimida taqqoslash va reyting. Tanlangan tuman o'quvchilari alohida belgilangan.</p>
+    </div>
+    <div id="hududiyApp"></div>
   </div>
 </section>
 
@@ -395,6 +418,7 @@
 <button class="to-top" id="toTop" aria-label="Yuqoriga"><i class="fa-solid fa-arrow-up"></i></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+<script src="/js/hududiy.js" defer></script>
 <script src="/js/main.js" defer></script>
 </body>
 </html>

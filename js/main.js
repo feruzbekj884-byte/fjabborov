@@ -40,6 +40,7 @@ const PAGES = [
   { id: "yangi-baholash", title: "Yangi baholash tizimi", icon: "fa-star" },
   { id: "directions", title: "Asosiy yo'nalishlar", icon: "fa-compass" },
   { id: "rasmiy", title: "Olimpiadalar ro'yxati", icon: "fa-list-check" },
+  { id: "hududiy", title: "Hududiy bosqich natijalari", icon: "fa-ranking-star" },
   { id: "goliblar", title: "G'oliblar va ustozlar", icon: "fa-trophy" },
   { id: "olimpiada", title: "Olimpiada natijalari", icon: "fa-square-poll-vertical" },
   { id: "grafik", title: "Olimpiada grafigi", icon: "fa-calendar-days" },
@@ -70,6 +71,7 @@ function route() {
   $$(".view").forEach((v) => { v.hidden = v.dataset.view !== view; });
   $$("#sideNav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#/" + (view === "home" ? "" : view)));
   if (view === "news") renderArticle(arg);
+  if (view === "hududiy" && window.Hududiy) window.Hududiy.mount($("#hududiyApp"), { district: hdDistrict() });
   const page = PAGES.find((p) => p.id === view);
   const S = (DATA && DATA.site) || {};
   document.title = (view === "home" ? "" : (page ? page.title : view === "news" ? "Yangilik" : "Barcha xizmatlar") + " | ") + (S.portalName || S.author || "Ta'lim portali");
@@ -274,6 +276,16 @@ function parseLinks(text) {
     const [t, u] = l.split("|").map((x) => x.trim());
     return { title: t, link: u || "" };
   });
+}
+
+/* ---------- Hududiy bosqich natijalari ---------- */
+const hdDistrict = () => String((DATA && DATA.site && DATA.site.regionDistrict) || "Tuproqqal'a");
+async function hdBanner() {
+  if (!window.Hududiy) return;
+  try {
+    const x = await window.Hududiy.summary(hdDistrict());
+    $("#hdBannerSub").textContent = `${x.tumans} ta tuman va shahar kesimida · ${x.blocks} ta fan/sinf natijasi · ${x.total} nafar o'quvchi` + (x.me ? ` · ${hdDistrict()}: ${x.me} nafar` : "");
+  } catch { /* banner oddiy matn bilan qoladi */ }
 }
 
 /* ---------- Yangiliklar ---------- */
@@ -806,7 +818,7 @@ async function loadData() {
 initChrome();
 initFeedback();
 loadData()
-  .then((D) => { render(D); loadTelegram(D); })
+  .then((D) => { render(D); loadTelegram(D); hdBanner(); })
   .catch((e) => {
     console.error(e);
     document.body.insertAdjacentHTML("afterbegin", `<div class="load-error">Ma'lumotlarni yuklashda xatolik. Sahifani yangilang.</div>`);
