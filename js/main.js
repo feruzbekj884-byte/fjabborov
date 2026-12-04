@@ -151,7 +151,7 @@ function renderChrome(D) {
   if (!S.headerLine1 && !S.headerLine2) { S.headerLine1 = S.district ? `${S.district} ta'lim bo'limi` : name; S.headerLine2 = [S.position, "Ta'lim portali"].filter(Boolean).join(" · "); }
   if (S.liveUrl) { $("#liveLink").href = safeUrl(S.liveUrl); $("#liveLabel").textContent = (S.liveLabel || "Jonli").toUpperCase(); $("#liveLink").classList.remove("hidden"); }
   if (C.phone) { $("#topPhone").href = "tel:" + String(C.phone).replace(/[^\d+]/g, ""); $("#topPhoneText").textContent = C.phone; $("#topPhone").classList.remove("hidden"); }
-  const tg = C.telegramChannel || C.telegram;
+  const tg = C.telegramChannel || C.telegram || "https://t.me/tuprokkalaTTB";
   if (tg) { $("#tgBtn").href = safeUrl(tg); $("#tgBtn").classList.remove("hidden"); }
   if (C.telegram || C.email) $("#writeMe").href = C.telegram ? safeUrl(C.telegram) : "mailto:" + C.email; else $("#writeMe").classList.add("hidden");
 

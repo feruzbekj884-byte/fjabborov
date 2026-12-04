@@ -9,6 +9,9 @@ const channelName = (v) => {
   return /^[A-Za-z0-9_]{4,64}$/.test(s) ? s : "";
 };
 
+// Admin panelda kanal kiritilmagan bo'lsa shu kanal ishlatiladi
+const DEFAULT_CHANNEL = "tuprokkalaTTB";
+
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
   if (e[0] === "#") {
@@ -44,7 +47,7 @@ export default async function handler(req, res) {
       return send(res, 405, { error: "Method not allowed" });
     }
     const D = await loadData();
-    const channel = channelName(req.query?.c) || channelName(D?.site?.contacts?.telegramChannel);
+    const channel = channelName(D?.site?.contacts?.telegramChannel) || DEFAULT_CHANNEL;
     if (!channel || D?.site?.newsFromTelegram === false) {
       return send(res, 200, { channel: "", posts: [] }, { "Cache-Control": "public, s-maxage=60" });
     }
