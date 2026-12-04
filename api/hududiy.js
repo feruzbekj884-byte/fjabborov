@@ -1,7 +1,7 @@
 import { send } from "./_lib/core.js";
 
 // Xorazm viloyati fan olimpiadasi hududiy bosqichi natijalari (barcha tumanlar).
-// Manba ochiq JSON; javob CDN'da 30 daqiqa saqlanadi. Manba ochilmasa,
+// Manba ochiq JSON; javob CDN'da 10 daqiqa saqlanadi. Manba ochilmasa,
 // sayt /data/hududiy-natijalar.json dagi saqlangan nusxani ko'rsatadi.
 const SOURCE = "https://umamatov.uz/hududiy-natijalar.json";
 
@@ -24,7 +24,7 @@ export default async function handler(req, res) {
       ustoz: b.ustoz && typeof b.ustoz === "object" ? b.ustoz : undefined,
       rows: b.rows.filter(okRow)
     }));
-    return send(res, 200, { updated: String(d.updated || ""), results }, { "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400" });
+    return send(res, 200, { updated: String(d.updated || ""), results }, { "Cache-Control": "public, s-maxage=600, stale-while-revalidate=86400" });
   } catch (e) {
     console.error(e);
     return send(res, 502, { error: "Manba ochilmadi" }, { "Cache-Control": "public, s-maxage=60" });

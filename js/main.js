@@ -284,7 +284,7 @@ async function hdBanner() {
   if (!window.Hududiy) return;
   try {
     const x = await window.Hududiy.summary(hdDistrict());
-    $("#hdBannerSub").textContent = `${x.tumans} ta tuman va shahar kesimida · ${x.blocks} ta fan/sinf natijasi · ${x.total} nafar o'quvchi` + (x.me ? ` · ${hdDistrict()}: ${x.me} nafar` : "");
+    $("#hdBannerSub").textContent = (x.fresh ? `Yangi (${x.last}): ${x.grades.join(", ")}-sinf · ${x.fresh} ta fan natijasi · ` : "") + `${x.tumans} ta tuman kesimida · jami ${x.blocks} ta fan/sinf · ${x.total} nafar o'quvchi` + (x.me ? ` · ${hdDistrict()}: ${x.me} nafar` : "");
   } catch { /* banner oddiy matn bilan qoladi */ }
 }
 

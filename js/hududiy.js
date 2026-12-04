@@ -15,7 +15,9 @@
   const medal = (rk) => (rk <= 3 ? `<span class="hd-med m${rk}">${rk}</span>` : `<span class="hd-rk">${rk}</span>`);
   const sign = (x, u = "") => `<b class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : ""}${f1(Math.abs(x))}${u}</b>`;
 
-  let D = null, R = [], T = [], ME = "", MEN = "", root = null;
+  let D = null, R = [], T = [], ME = "", MEN = "", root = null, LAST = "";
+  const NEW = '<em class="hd-new">YANGI</em>';
+  const isNew = (b) => !!LAST && b.sana === LAST;
   const S = { tab: "fs", fan: "", sinf: 0, q: "", tuman: "", mode: "med", ck: "", svT: "" };
   const isMe = (r) => !!MEN && norm(r[2]).includes(MEN);
   const meName = () => (T.find((t) => t.me) || {}).name || ME;
@@ -54,9 +56,12 @@
       t.rate = t.total ? (t.part / t.total) * 100 : 0;
       return t;
     });
+    LAST = R.reduce((m, b) => (String(b.sana) > m ? String(b.sana) : m), "");
     if (!S.fan && R.length) {
-      const mine = R.find((b) => b.part.some(isMe));
-      S.fan = (mine || R[0]).fan; S.sinf = (mine || R[0]).sinf;
+      // Eng so'nggi e'lon qilingan natija (iloji bo'lsa, tuman o'quvchisi qatnashgani)
+      const latest = R.filter((b) => b.sana === LAST);
+      const pick = latest.find((b) => b.part.some(isMe)) || latest[0] || R.find((b) => b.part.some(isMe)) || R[0];
+      S.fan = pick.fan; S.sinf = pick.sinf;
     }
     if (!S.ck && R.length) S.ck = R.find((b) => b.fan === S.fan && b.sinf === S.sinf)?.key || R[0].key;
   }
@@ -104,10 +109,11 @@
     const npRows = b.np.filter(flt).map((r) => `<tr class="np ${isMe(r) ? "me" : ""}"><td>—</td><td>${esc(r[1])}</td><td>${esc(r[2])}<small>${esc(school(r))}</small></td>
         <td colspan="${(b.cols.length <= 3 ? b.cols.length : 1) + 1}"><span class="hd-np ${r[6] === "Çetlatildi" ? "ct" : ""}">${esc(r[6] || "Natija yo'q")}</span></td></tr>`).join("");
     return `
-      <div class="chips hd-chips">${fans.map((f) => `<button class="chip ${f === S.fan ? "active" : ""}" data-fan="${esc(f)}"><i class="fa-solid ${FIC[f] || "fa-book-open"}"></i> ${esc(f)}</button>`).join("")}</div>
-      <div class="tabs small hd-sinf">${sinfs.map((s) => `<button class="tab ${s === S.sinf ? "active" : ""}" data-sinf="${s}">${s}-sinf</button>`).join("")}</div>
+      ${latestHtml()}
+      <div class="chips hd-chips">${fans.map((f) => `<button class="chip ${f === S.fan ? "active" : ""}" data-fan="${esc(f)}"><i class="fa-solid ${FIC[f] || "fa-book-open"}"></i> ${esc(f)}${R.some((x) => x.fan === f && isNew(x)) ? '<span class="hd-dot" title="Yangi natija"></span>' : ""}</button>`).join("")}</div>
+      <div class="tabs small hd-sinf">${sinfs.map((s) => `<button class="tab ${s === S.sinf ? "active" : ""}" data-sinf="${s}">${s}-sinf${R.some((x) => x.fan === S.fan && x.sinf === s && isNew(x)) ? '<span class="hd-dot"></span>' : ""}</button>`).join("")}</div>
       <div class="hd-head">
-        <div><h3>${esc(b.fan)} · ${b.sinf}-sinf</h3><p>${dt(b.sana)} · ${b.n} nafar qatnashgan${b.np.length ? ` · ${b.np.length} nafar qatnashmagan` : ""}${b.holat ? ` · <span class="hd-pill">${esc(b.holat)}</span>` : ""}</p></div>
+        <div><h3>${esc(b.fan)} · ${b.sinf}-sinf ${isNew(b) ? NEW : ""}</h3><p>${dt(b.sana)} · ${b.n} nafar qatnashgan${b.np.length ? ` · ${b.np.length} nafar qatnashmagan` : ""}${b.holat ? ` · <span class="hd-pill">${esc(b.holat)}</span>` : ""}</p></div>
         <div class="hd-mini"><span><small>Viloyat o'rtachasi</small><b>${f1(b.avg)}</b></span><span><small>Eng yuqori ball</small><b>${f1(b.top)}${b.max ? `<small>/${b.max}</small>` : ""}</b></span></div>
       </div>
       ${mine.length ? `<div class="hd-mine">${mine.map((r) => `<div class="hd-mc"><span class="hd-tag"><i class="fa-solid fa-star"></i> ${esc(shortT(r[2]))}</span><b>${esc(r[1])}</b><small>${esc(school(r))}</small>
@@ -119,6 +125,17 @@
       <div class="table-wrap"><table class="hd-tbl"><thead><tr><th>O'rin</th><th>F.I.Sh.</th><th>Tuman · maktab</th>${head}<th class="num">Jami</th></tr></thead>
         <tbody>${rows + npRows || `<tr><td colspan="9" class="muted">Hech narsa topilmadi.</td></tr>`}</tbody></table></div>
       ${b.note ? `<p class="note"><i class="fa-solid fa-circle-info"></i> ${esc(b.note)}</p>` : ""}`;
+  }
+
+  // So'nggi e'lon qilingan natijalar (bir bosishda ochish)
+  function latestHtml() {
+    const L = R.filter(isNew);
+    if (!L.length) return "";
+    return `<div class="hd-latest"><span><i class="fa-solid fa-bolt"></i> ${dt(LAST)} e'lon qilingan:</span>${L.map((b) => {
+      const my = b.part.filter(isMe);
+      const best = my.length ? Math.min(...my.map((r) => r.rk)) : 0;
+      return `<button class="hd-lt ${b.fan === S.fan && b.sinf === S.sinf ? "on" : ""}" data-pick="${esc(b.key)}">${esc(b.fan)} ${b.sinf}${best ? ` <small>· ${esc(shortT(meName()))}: ${best}-o'rin</small>` : ""}${b.holat ? ` <small>· ${esc(b.holat)}</small>` : ""}</button>`;
+    }).join("")}</div>`;
   }
 
   /* ---------- 2. Tanlangan tuman o'quvchilari ---------- */
@@ -241,9 +258,10 @@
 
   function bind() {
     root.addEventListener("click", (e) => {
-      const el = e.target.closest("[data-tab],[data-fan],[data-sinf],[data-mode]");
+      const el = e.target.closest("[data-tab],[data-fan],[data-sinf],[data-mode],[data-pick]");
       if (!el || !root.contains(el)) return;
-      if (el.dataset.tab) S.tab = el.dataset.tab;
+      if (el.dataset.pick) { const [f, n] = el.dataset.pick.split("|"); S.fan = f; S.sinf = +n; S.tuman = ""; S.tab = "fs"; }
+      else if (el.dataset.tab) S.tab = el.dataset.tab;
       else if (el.dataset.fan) { S.fan = el.dataset.fan; S.tuman = ""; }
       else if (el.dataset.sinf) S.sinf = +el.dataset.sinf;
       else if (el.dataset.mode) S.mode = el.dataset.mode;
@@ -301,7 +319,10 @@
       let me = 0, tot = 0;
       const tm = new Set();
       d.results.forEach((b) => b.rows.forEach((r) => { tot++; tm.add(r[2]); if (n && norm(r[2]).includes(n)) me++; }));
-      return { blocks: d.results.length, total: tot, tumans: tm.size, me, updated: d.updated };
+      const last = d.results.reduce((m, b) => (String(b.sana) > m ? String(b.sana) : m), "");
+      const fresh = d.results.filter((b) => b.sana === last);
+      const grades = [...new Set(fresh.map((b) => b.sinf))].sort((a, c) => a - c);
+      return { blocks: d.results.length, total: tot, tumans: tm.size, me, updated: d.updated, last: dt(last), fresh: fresh.length, grades };
     }
   };
 })();
