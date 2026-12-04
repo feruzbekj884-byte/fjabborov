@@ -37,7 +37,7 @@ const SECTIONS = [
       F.text("weatherPlace", "Ob-havo joyi (masalan: Xorazm v.)"), F.text("weatherLat", "Kenglik (latitude), masalan: 41.55"), F.text("weatherLon", "Uzunlik (longitude), masalan: 60.63"),
       F.url("resultsUrl", "Olimpiada natijalari havolasi (Google Sheets, https://...)")] },
     { type: "object", path: "site.contacts", title: "Aloqa va ijtimoiy tarmoqlar", fields: [
-      F.url("telegram", "Shaxsiy Telegram (https://t.me/...)"), F.url("telegramChannel", "Telegram kanal (https://t.me/...)"), F.url("instagram", "Instagram havola"),
+      F.url("telegram", "Shaxsiy Telegram (https://t.me/...)"), F.url("telegramChannel", "Telegram kanal (https://t.me/...) — ochiq kanal postlari Yangiliklarda avtomatik chiqadi"), F.url("instagram", "Instagram havola"),
       F.url("facebook", "Facebook havola"), F.url("youtube", "YouTube havola"), F.text("phone", "Telefon"), F.text("email", "Email")] }
   ] },
   { id: "heroCards", title: "Xizmat kartalari (tepada)", icon: "fa-table-cells-large", group: "Bosh sahifa", blocks: [

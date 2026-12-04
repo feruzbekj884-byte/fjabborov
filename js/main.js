@@ -210,11 +210,7 @@ function renderHome(D) {
     show($("#bnBadge"), B.badge);
   }
 
-  // Yangiliklar
-  const news = sortedNews(D);
-  $("#newsList").innerHTML = news.slice(0, 5).map(newsCard).join("");
-  $("#newsAll").innerHTML = news.map(newsCard).join("") || emptyNote;
-  show($("#newsBlock"), news.length);
+  renderNews(D);
 
   // Promo kartalar
   $("#promos").innerHTML = arr(H.promos).filter((p) => p && p.title).slice(0, 2).map((p, i) => `
@@ -283,8 +279,41 @@ function parseLinks(text) {
 /* ---------- Yangiliklar ---------- */
 const newsId = (n, i) => String(n.id || "n" + i);
 function sortedNews(D) {
-  return arr(D.news).map((n, i) => ({ ...n, _id: newsId(n, i) })).filter((n) => n.title)
+  return [...arr(D.news).map((n, i) => ({ ...n, _id: newsId(n, i) })), ...arr(D._tg)].filter((n) => n.title)
     .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+}
+function renderNews(D) {
+  const news = sortedNews(D);
+  $("#newsList").innerHTML = news.slice(0, 5).map(newsCard).join("");
+  $("#newsAll").innerHTML = news.map(newsCard).join("") || emptyNote;
+  show($("#newsBlock"), news.length);
+}
+
+/* Telegram kanal postlari (admin panelda "Telegram kanal" kiritilgan bo'lsa) */
+function tgToNews(p) {
+  const text = String(p.text || "").trim();
+  const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  const cut = (v, n) => (v.length > n ? v.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : v);
+  const first = lines[0] || "";
+  const title = cut(first || "Telegram kanaldagi yangilik", 110);
+  const rest = first.length <= 110 ? lines.slice(1).join("\n") : text;
+  return {
+    _id: "tg-" + p.id, title, summary: cut(rest.replace(/\s+/g, " "), 170), body: rest,
+    image: p.image, date: String(p.date || "").slice(0, 10), link: p.link, tg: true
+  };
+}
+async function loadTelegram(D) {
+  try {
+    const r = await fetch("/api/telegram");
+    if (!r.ok) return;
+    const j = await r.json();
+    const own = new Set(arr(D.news).map((n) => n.link).filter(Boolean));
+    D._tg = arr(j.posts).filter((p) => !own.has(p.link)).map(tgToNews);
+    if (!D._tg.length) return;
+    renderNews(D);
+    initReveal();
+    if (location.hash.startsWith("#/news/tg-")) route();
+  } catch (e) { console.warn(e); /* Telegram ochilmasa, faqat admin yangiliklari ko'rinadi */ }
 }
 const fmtDate = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d.split("-").reverse().join(".") : esc(d || ""));
 function newsCard(n) {
@@ -300,7 +329,7 @@ function renderArticle(id) {
   // Matn: oddiy matn, havolalar avtomatik bosiladigan bo'ladi
   const body = esc(n.body || n.summary || "").replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
   $("#article").innerHTML = `${img ? `<img src="${esc(img)}" alt="">` : ""}<div class="article-body"><div class="news-date">${fmtDate(n.date)}</div><h1>${esc(n.title)}</h1><div class="content">${body}</div>
-    ${n.link ? `<p style="margin-top:20px"><a class="btn btn-primary" ${linkAttrs(n.link)}>Batafsil ma'lumot</a></p>` : ""}</div>`;
+    ${n.link ? `<p style="margin-top:20px"><a class="btn btn-primary" ${linkAttrs(n.link)}>${n.tg ? '<i class="fa-brands fa-telegram"></i> Telegramda ochish' : "Batafsil ma'lumot"}</a></p>` : ""}</div>`;
 }
 
 /* ---------- Qidiruv ---------- */
@@ -777,7 +806,7 @@ async function loadData() {
 initChrome();
 initFeedback();
 loadData()
-  .then(render)
+  .then((D) => { render(D); loadTelegram(D); })
   .catch((e) => {
     console.error(e);
     document.body.insertAdjacentHTML("afterbegin", `<div class="load-error">Ma'lumotlarni yuklashda xatolik. Sahifani yangilang.</div>`);
