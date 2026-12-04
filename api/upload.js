@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { put } from "@vercel/blob";
 import { send, readBody, currentUser, sameOriginJson } from "./_lib/core.js";
 
-const MAX_BYTES = 400 * 1024; // brauzer allaqachon kichraytirib yuboradi (~300x400)
+const MAX_BYTES = 1400 * 1024; // brauzer kichraytirib yuboradi (portret ~300x400, yangilik rasmi ~1200px)
 
 export default async function handler(req, res) {
   try {

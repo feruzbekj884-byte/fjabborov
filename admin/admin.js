@@ -1,10 +1,12 @@
-/* ADMIN PANEL — sayt ma'lumotlarini tahrirlash */
+/* =========================================================
+   ADMIN PANEL — sayt ma'lumotlarini tahrirlash
+   ========================================================= */
+document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="/admin/photos.css">');
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="/admin/photos.css">');
-
+/* ---------- Maydon turlari ---------- */
 const F = {
   text: (key, label, extra = {}) => ({ key, label, type: "text", ...extra }),
   area: (key, label, extra = {}) => ({ key, label, type: "textarea", ...extra }),
@@ -13,72 +15,135 @@ const F = {
   time: (key, label) => ({ key, label, type: "time" }),
   url: (key, label) => ({ key, label, type: "url" }),
   sel: (key, label, options) => ({ key, label, type: "select", options }),
+  img: (key, label) => ({ key, label, type: "image" }),
   photo: (key, label) => ({ key, label, type: "photo" })
 };
 const ICON_HINT = "Font Awesome ikon nomi, masalan: fa-trophy, fa-chart-line (fontawesome.com/icons)";
 const ORG_TYPES = [["sch", "Maktab"], ["mtt", "DMTT"]];
 
+/* ---------- Bo'limlar sxemasi (saytdagi bandlar bilan bir xil) ---------- */
+const LINK_HINT = "Ichki sahifa nomi (masalan: goliblar, grafik, chorak-tahlil, akkreditatsiya, yangiliklar, haqida), /taqsimot.html, /olimpiada-tahlil.html yoki to'liq havola https://...";
+const COLOR_OPTS = [["", "Avtomatik"], ["amber", "Sariq"], ["blue", "Ko'k"], ["sky", "Havorang"], ["orange", "To'q sariq"], ["green", "Yashil"], ["indigo", "Binafsha-ko'k"], ["teal", "Firuza"], ["purple", "Binafsha"], ["red", "Qizil"]];
+const TILE_COLORS = [["", "Avtomatik"], ["slate", "Kulrang"], ["green", "Yashil"], ["blue", "Ko'k"], ["navy", "To'q ko'k"], ["amber", "Sariq"], ["purple", "Binafsha"]];
 const SECTIONS = [
-  { id: "site", title: "Umumiy ma'lumotlar", icon: "fa-house", blocks: [
+  { id: "site", title: "Umumiy ma'lumotlar", icon: "fa-house", group: "Sayt", blocks: [
     { type: "object", path: "site", title: "Sayt va muallif", fields: [
-      F.text("author", "Muallif (F.I.Sh.)"), F.text("position", "Lavozimi"), F.text("district", "Tuman nomi"),
-      F.text("year", "O'quv yili"), F.text("motto", "Shior"), F.area("about", "Sayt haqida (footer)", { wide: true }),
+      F.text("portalName", "Sayt nomi (logotip yozuvi), masalan: fjabborov.uz"), F.text("author", "Muallif (F.I.Sh.)"), F.text("position", "Lavozimi"),
+      F.text("headerLine1", "Sarlavha 1-qator (masalan: Tuman ta'lim bo'limi)"), F.text("headerLine2", "Sarlavha 2-qator (masalan: Bosh mutaxassis · Ta'lim portali)"),
+      F.text("welcome", "Bosh sahifa salomlashuvi (Xush kelibsiz!)"), F.text("district", "Tuman nomi"), F.text("year", "O'quv yili"), F.text("motto", "Shior"),
+      F.img("photo", "Muallif rasmi"), F.area("about", "Portal haqida qisqacha (footer va \"Men haqimda\")", { wide: true })] },
+    { type: "object", path: "site", title: "Jonli efir, ob-havo, natijalar", fields: [
+      F.text("liveLabel", "Jonli efir yozuvi (masalan: JONLI)"), F.url("liveUrl", "Jonli efir havolasi (bo'sh bo'lsa ko'rinmaydi)"),
+      F.text("weatherPlace", "Ob-havo joyi (masalan: Xorazm v.)"), F.text("weatherLat", "Kenglik (latitude), masalan: 41.55"), F.text("weatherLon", "Uzunlik (longitude), masalan: 60.63"),
       F.url("resultsUrl", "Olimpiada natijalari havolasi (Google Sheets, https://...)")] },
     { type: "object", path: "site.contacts", title: "Aloqa va ijtimoiy tarmoqlar", fields: [
-      F.url("telegram", "Telegram havola"), F.url("instagram", "Instagram havola"), F.url("facebook", "Facebook havola"),
-      F.text("phone", "Telefon"), F.text("email", "Email")] }
+      F.url("telegram", "Shaxsiy Telegram (https://t.me/...)"), F.url("telegramChannel", "Telegram kanal (https://t.me/...)"), F.url("instagram", "Instagram havola"),
+      F.url("facebook", "Facebook havola"), F.url("youtube", "YouTube havola"), F.text("phone", "Telefon"), F.text("email", "Email")] }
   ] },
-  { id: "newAssessment", title: "Yangi baholash", icon: "fa-star", blocks: [
+  { id: "heroCards", title: "Xizmat kartalari (tepada)", icon: "fa-table-cells-large", group: "Bosh sahifa", blocks: [
+    { type: "list", path: "home.heroCards", title: "\"Xush kelibsiz\" ostidagi rangli kartalar", hint: "Har bir karta bosilganda ochiladigan havola. Belgi: \"YANGI\", \"105 TA\", \"TEST\" kabi qisqa yozuv.", fields: [
+      F.text("title", "Nomi"), F.text("badge", "Belgi (ixtiyoriy)"), F.sel("color", "Rangi", COLOR_OPTS), F.text("icon", "Ikon", { hint: ICON_HINT }), F.text("link", "Havola", { hint: LINK_HINT })] }
+  ] },
+  { id: "banner", title: "Banner", icon: "fa-rectangle-ad", group: "Bosh sahifa", blocks: [
+    { type: "object", path: "home.banner", title: "Katta banner (kartalar ostida)", fields: [
+      F.text("eyebrow", "Ustki yozuv (masalan: TUMAN / 2026)"), F.text("title", "Sarlavha"), F.text("subtitle", "Qisqa izoh"),
+      F.text("number", "Katta raqam (masalan: 124)"), F.text("numberLabel", "Raqam izohi (masalan: nafar g'olib)"), F.text("badge", "Belgi (masalan: YANGI NATIJALAR)"),
+      F.text("link", "Havola", { hint: LINK_HINT })] }
+  ] },
+  { id: "news", title: "Yangiliklar", icon: "fa-newspaper", group: "Bosh sahifa", blocks: [
+    { type: "list", path: "news", title: "Yangiliklar", hint: "Eng yangi sanalilari tepada chiqadi. Bosh sahifada oxirgi 5 tasi ko'rinadi.", newFirst: true, fields: [
+      F.date("date", "Sana"), F.text("title", "Sarlavha"), F.area("summary", "Qisqa matn"), F.area("body", "To'liq matn"), F.img("image", "Rasm"), F.text("link", "Qo'shimcha havola (ixtiyoriy)", { hint: LINK_HINT })] }
+  ] },
+  { id: "promos", title: "E'lon kartalari", icon: "fa-bullhorn", group: "Bosh sahifa", blocks: [
+    { type: "list", path: "home.promos", title: "Ikki katta karta (Hujjatlar, Telegram kanal va h.k.)", hint: "Faqat birinchi 2 tasi ko'rinadi.", fields: [
+      F.text("title", "Sarlavha"), F.area("text", "Matn"), F.text("linkLabel", "Havola yozuvi"), F.text("link", "Havola", { hint: LINK_HINT }), F.text("icon", "Ikon", { hint: ICON_HINT }), F.sel("color", "Rangi", [["", "Avtomatik"], ["blue", "Ko'k"], ["green", "Yashil"]])] }
+  ] },
+  { id: "categories", title: "Sohalar", icon: "fa-layer-group", group: "Bosh sahifa", blocks: [
+    { type: "list", path: "home.categories", title: "Sohalar kartalari", hint: "Havolalar: har bir qatorga bittadan, \"Matn | havola\" ko'rinishida. Masalan: Tuman bosqichi natijalari | goliblar", fields: [
+      F.text("title", "Soha nomi"), F.area("links", "Havolalar (har qatorda: Matn | havola)"), F.text("link", "\"Barchasi\" havolasi", { hint: LINK_HINT }), F.text("icon", "Ikon", { hint: ICON_HINT })] }
+  ] },
+  { id: "quickServices", title: "Tezkor xizmatlar", icon: "fa-bolt", group: "Bosh sahifa", blocks: [
+    { type: "list", path: "home.quickServices", title: "Tezkor xizmatlar va bo'limlar", fields: [
+      F.text("title", "Nomi"), F.text("badge", "Belgi (masalan: Yangi)"), F.text("icon", "Ikon", { hint: ICON_HINT }), F.text("link", "Havola", { hint: LINK_HINT })] }
+  ] },
+  { id: "features", title: "Portal imkoniyatlari", icon: "fa-puzzle-piece", group: "Bosh sahifa", blocks: [
+    { type: "list", path: "home.features", title: "Portal imkoniyatlari", fields: [F.text("title", "Sarlavha"), F.area("text", "Matn"), F.text("icon", "Ikon (ixtiyoriy)", { hint: ICON_HINT })] }
+  ] },
+  { id: "stats", title: "Raqamlar bloki", icon: "fa-chart-simple", group: "Bosh sahifa", blocks: [
+    { type: "object", path: "home.stats", title: "Matn", fields: [F.text("title", "Sarlavha"), F.area("text", "Matn", { wide: true })] },
+    { type: "list", path: "home.stats.chips", title: "Kichik ko'rsatkichlar", fields: [F.text("label", "Nomi (masalan: A'lo (5))"), F.text("value", "Qiymati"), F.sel("green", "Rangi", [["", "Ko'k"], ["1", "Yashil"]])] },
+    { type: "list", path: "home.stats.tiles", title: "Rangli plitkalar (4 tagacha)", fields: [F.text("value", "Raqam (masalan: 60+)"), F.text("label", "Izoh"), F.sel("color", "Rangi", TILE_COLORS)] }
+  ] },
+  { id: "popular", title: "Ommabop xizmatlar", icon: "fa-fire", group: "Bosh sahifa", blocks: [
+    { type: "list", path: "home.popular", title: "Ommabop xizmatlar", fields: [
+      F.text("title", "Nomi"), F.text("rating", "Reyting (masalan: 4.95)"), F.text("meta1", "Izoh 1 (masalan: 105 ta)"), F.text("meta2", "Izoh 2 (masalan: PDF)"),
+      F.text("tag", "Teg (masalan: 105)"), F.text("icon", "Ikon", { hint: ICON_HINT }), F.text("link", "Havola", { hint: LINK_HINT })] }
+  ] },
+  { id: "about", title: "Portal haqida", icon: "fa-circle-info", group: "Bosh sahifa", blocks: [
+    { type: "object", path: "home.about", title: "Raqamli ta'lim portali bloki", fields: [F.text("title", "Sarlavha"), F.text("lead", "Qalin satr"), F.area("text", "Matn", { wide: true })] },
+    { type: "strings", path: "home.about.directions", title: "Asosiy yo'nalishlar va imkoniyatlar", label: "Nomi" }
+  ] },
+  { id: "menu", title: "Yon menyu", icon: "fa-bars", group: "Bosh sahifa", blocks: [
+    { type: "list", path: "home.menu", title: "Yon menyuga qo'shimcha havolalar", hint: "Asosiy bo'limlar va Xizmatlar (taqsimot, olimpiada tahlili) menyuda doim bor. Bu yerda qo'shimcha guruh va havolalar qo'shasiz.", fields: [
+      F.text("group", "Guruh nomi"), F.text("title", "Nomi"), F.text("link", "Havola", { hint: LINK_HINT }), F.text("badge", "Belgi (ixtiyoriy)")] }
+  ] },
+  { id: "footerLinks", title: "Footer havolalari", icon: "fa-shoe-prints", group: "Bosh sahifa", blocks: [
+    { type: "list", path: "home.footerLinks", title: "Footer ustunlari", hint: "Ustun nomi bir xil bo'lgan havolalar bitta ustunda chiqadi (2 ustungacha). Aloqa ustuni avtomatik.", fields: [
+      F.text("column", "Ustun nomi"), F.text("title", "Nomi"), F.text("link", "Havola", { hint: LINK_HINT })] }
+  ] },
+  { id: "newAssessment", group: "Bo'limlar", title: "Yangi baholash", icon: "fa-star", blocks: [
     { type: "list", path: "newAssessment.stats", title: "Raqamlar", fields: [F.text("value", "Qiymat"), F.text("label", "Izoh")] },
     { type: "list", path: "newAssessment.cards", title: "Kartalar", fields: [F.text("icon", "Ikon", { hint: ICON_HINT }), F.text("title", "Sarlavha"), F.area("text", "Matn")] }
   ] },
-  { id: "directions", title: "Asosiy yo'nalishlar", icon: "fa-compass", blocks: [
+  { id: "directions", group: "Bo'limlar", title: "Asosiy yo'nalishlar", icon: "fa-compass", blocks: [
     { type: "list", path: "directions", title: "Yo'nalishlar", fields: [F.text("tag", "Teg"), F.text("icon", "Ikon", { hint: ICON_HINT }), F.text("title", "Sarlavha"), F.area("text", "Matn")] }
   ] },
-  { id: "official", title: "Olimpiadalar ro'yxati", icon: "fa-list-check", blocks: [
+  { id: "official", group: "Bo'limlar", title: "Olimpiadalar ro'yxati", icon: "fa-list-check", blocks: [
     { type: "object", path: "official", title: "Manba", fields: [F.area("source", "Manba (izoh)", { wide: true })] },
     { type: "strings", path: "official.olympiads", title: "Fan olimpiadalari", label: "Nomi" },
     { type: "strings", path: "official.contests", title: "Ko'rik-tanlov va musobaqalar", label: "Nomi" }
   ] },
-  { id: "winners", title: "G'oliblar va ustozlar", icon: "fa-trophy", blocks: [
+  { id: "winners", group: "Bo'limlar", title: "G'oliblar va ustozlar", icon: "fa-trophy", blocks: [
     { type: "list", path: "winners", title: "G'olib o'quvchilar", fields: [
       F.text("student", "O'quvchi F.I.Sh."), F.photo("photo", "O'quvchi rasmi"), F.text("school", "Maktab"), F.text("subject", "Fan"),
       F.num("grade", "Sinf"), F.sel("place", "O'rin", [[1, "I o'rin"], [2, "II o'rin"], [3, "III o'rin"]]), F.text("teacher", "Ustoz F.I.Sh."), F.photo("teacherPhoto", "Ustoz rasmi")] }
   ] },
-  { id: "schedule", title: "Olimpiada grafigi", icon: "fa-calendar-days", blocks: [
+  { id: "schedule", group: "Bo'limlar", title: "Olimpiada grafigi", icon: "fa-calendar-days", blocks: [
     { type: "object", path: "schedule", title: "Umumiy", fields: [F.text("title", "Sarlavha"), F.text("period", "Muddat (matn)"), F.area("rule", "Nizom", { wide: true })] },
     { type: "list", path: "schedule.items", title: "Imtihonlar", fields: [
       F.date("date", "Sana"), F.text("subject", "Fan"), F.num("grade", "Sinf"), F.num("shift", "Smena"),
       F.time("start", "Boshlanish"), F.time("end", "Tugash"), F.text("questions", "Savollar / ball")] }
   ] },
-  { id: "university", title: "OTM tahlili", icon: "fa-graduation-cap", blocks: [
+  { id: "university", group: "Bo'limlar", title: "OTM tahlili", icon: "fa-graduation-cap", blocks: [
     { type: "list", path: "university.cards", title: "Kartalar", fields: [F.text("icon", "Ikon", { hint: ICON_HINT }), F.text("title", "Sarlavha"), F.area("text", "Matn")] },
     { type: "list", path: "university.admissions", title: "Grant va shartnoma (diagramma)", fields: [F.text("year", "Yil"), F.num("grant", "Grant"), F.num("contract", "Shartnoma")] },
     { type: "list", path: "university.types", title: "OTM turlari (%)", fields: [F.text("label", "Turi"), F.num("value", "Foiz")] }
   ] },
-  { id: "chsb", title: "Onlayn ChSB", icon: "fa-laptop-code", blocks: [
+  { id: "chsb", group: "Bo'limlar", title: "Onlayn ChSB", icon: "fa-laptop-code", blocks: [
     { type: "object", path: "chsb", title: "Kirish matni", fields: [F.area("intro", "Matn", { wide: true })] },
     { type: "list", path: "chsb.stats", title: "Raqamlar", fields: [F.text("value", "Qiymat"), F.text("label", "Izoh")] },
     { type: "list", path: "chsb.schedule", title: "Sinov jadvali", fields: [F.text("grade", "Sinf"), F.text("date", "Sana"), F.text("subjects", "Fanlar")] },
     { type: "list", path: "chsb.schools", title: "Maktablar ro'yxati", fields: [F.text("name", "Maktab nomi"), F.text("address", "Manzil"), F.num("classes", "Sinflar soni")] }
   ] },
-  { id: "quarter", title: "Chorak tahlili", icon: "fa-chart-pie", blocks: [
+  { id: "quarter", group: "Bo'limlar", title: "Chorak tahlili", icon: "fa-chart-pie", blocks: [
     { type: "object", path: "quarter", title: "Tuman bo'yicha jami", fields: [
       F.num("excellent", "A'lo (5) olganlar"), F.num("good", "Yaxshi (4) olganlar"), F.num("graded", "Baho olganlar"),
       F.num("mastery", "O'zlashtirish (%)"), F.num("failed", "Muvaffaqiyatsiz o'quvchilar")] },
     { type: "list", path: "quarter.schools", title: "Maktablar kesimida", fields: [F.text("name", "Maktab"), F.num("excellent", "A'lo (5)"), F.num("good", "Yaxshi (4)"), F.num("graded", "Baho olganlar")] }
   ] },
-  { id: "accreditation", title: "Akkreditatsiya", icon: "fa-file-signature", blocks: [
+  { id: "accreditation", group: "Bo'limlar", title: "Akkreditatsiya", icon: "fa-file-signature", blocks: [
     { type: "object", path: "accreditation", title: "Kirish matni", fields: [F.area("intro", "Matn", { wide: true })] },
     { type: "list", path: "accreditation.orgs", title: "Tashkilotlar rejasi", fields: [
       F.text("name", "Tashkilot nomi"), F.text("head", "Rahbar F.I.Sh."), F.sel("type", "Turi", ORG_TYPES), F.text("internal", "Ichki baholash"), F.text("external", "Tashqi baholash")] },
     { type: "list", path: "accreditation.experts", title: "Ekspertlar", fields: [
       F.text("name", "F.I.Sh."), F.sel("type", "Turi", ORG_TYPES), F.text("workplace", "Ish joyi"), F.text("subject", "Yo'nalish / fan")] }
   ] },
-  { id: "users", title: "Foydalanuvchilar", icon: "fa-users", adminOnly: true, custom: renderUsers },
-  { id: "backup", title: "Zaxira nusxa", icon: "fa-box-archive", custom: renderBackup }
+  { id: "feedback", title: "Fikrlar (Ha / Yo'q)", icon: "fa-thumbs-up", group: "Boshqaruv", custom: renderFeedback },
+  { id: "users", title: "Foydalanuvchilar", icon: "fa-users", group: "Boshqaruv", adminOnly: true, custom: renderUsers },
+  { id: "backup", title: "Zaxira nusxa", icon: "fa-box-archive", group: "Boshqaruv", custom: renderBackup }
 ];
 
+/* ---------- Holat ---------- */
 let DATA = null;
 let ME = null;
 let dirty = false;
@@ -94,6 +159,7 @@ function ensurePath(obj, path, init) {
   return o;
 }
 
+/* ---------- API ---------- */
 async function api(url, opts = {}) {
   const r = await fetch(url, {
     credentials: "same-origin",
@@ -108,6 +174,7 @@ async function api(url, opts = {}) {
   return body;
 }
 
+/* ---------- Toast ---------- */
 let toastTimer;
 function toast(msg, err = false) {
   const t = $("#toast");
@@ -118,6 +185,7 @@ function toast(msg, err = false) {
   toastTimer = setTimeout(() => t.classList.remove("show"), err ? 5000 : 2500);
 }
 
+/* ---------- Saqlash holati ---------- */
 function setDirty(v) {
   dirty = v;
   $("#saveBtn").disabled = !v;
@@ -148,6 +216,7 @@ addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); if (dirty) save(); }
 });
 
+/* ---------- Kirish / chiqish ---------- */
 function showLogin() {
   $("#appView").classList.add("hidden");
   $("#loginView").classList.remove("hidden");
@@ -181,6 +250,7 @@ $("#logoutBtn").addEventListener("click", async () => {
   showLogin();
 });
 
+/* ---------- Ilova ---------- */
 async function startApp() {
   DATA = await api("/api/data");
   $("#loginView").classList.add("hidden");
@@ -194,8 +264,12 @@ async function startApp() {
 const visible = (s) => !s.adminOnly || ME?.role === "admin";
 
 function renderNav() {
-  $("#sideNav").innerHTML = SECTIONS.filter(visible).map((s) =>
-    `<button class="nav-item" data-id="${s.id}"><i class="fa-solid ${s.icon}"></i>${esc(s.title)}</button>`).join("");
+  let last = "";
+  $("#sideNav").innerHTML = SECTIONS.filter(visible).map((s) => {
+    const g = s.group && s.group !== last ? `<div class="nav-group">${esc(s.group)}</div>` : "";
+    last = s.group || last;
+    return g + `<button class="nav-item" data-id="${s.id}"><i class="fa-solid ${s.icon}"></i>${esc(s.title)}</button>`;
+  }).join("");
 }
 $("#sideNav").addEventListener("click", (e) => {
   const b = e.target.closest(".nav-item");
@@ -217,6 +291,36 @@ function openSection(id) {
   else sec.blocks.forEach((b) => c.appendChild(b.type === "object" ? objectBlock(b) : listBlock(b)));
   closeSide();
   scrollTo({ top: 0 });
+}
+
+/* ---------- Maydon (input) yaratish ---------- */
+function fieldInput(f, value, onChange) {
+  if (f.type === "image") return imageInput(f, value, onChange);
+  if (f.type === "photo") return photoInput(f, value, onChange);
+  let el;
+  if (f.type === "textarea") {
+    el = document.createElement("textarea");
+    el.value = value ?? "";
+  } else if (f.type === "select") {
+    el = document.createElement("select");
+    el.innerHTML = f.options.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+    el.value = value ?? f.options[0][0];
+  } else {
+    el = document.createElement("input");
+    el.type = f.type === "url" ? "url" : f.type;
+    if (f.type === "number") el.step = "any";
+    el.value = value ?? "";
+  }
+  if (f.hint) el.title = f.hint;
+  el.setAttribute("aria-label", f.label);
+  el.addEventListener("input", () => {
+    let v = el.value;
+    if (f.type === "number") v = v === "" ? "" : Number(v);
+    if (f.type === "select" && f.options.every(([o]) => typeof o === "number")) v = Number(v);
+    onChange(v);
+    setDirty(true);
+  });
+  return el;
 }
 
 /* Rasmni brauzerda 300x400 gacha kichraytirib, JPEG qilib serverga yuklaydi */
@@ -286,34 +390,59 @@ function photoInput(f, value, onChange) {
   return wrap;
 }
 
-function fieldInput(f, value, onChange) {
-  if (f.type === "photo") return photoInput(f, value, onChange);
-  let el;
-  if (f.type === "textarea") {
-    el = document.createElement("textarea");
-    el.value = value ?? "";
-  } else if (f.type === "select") {
-    el = document.createElement("select");
-    el.innerHTML = f.options.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
-    el.value = value ?? f.options[0][0];
-  } else {
-    el = document.createElement("input");
-    el.type = f.type === "url" ? "url" : f.type;
-    if (f.type === "number") el.step = "any";
-    el.value = value ?? "";
-  }
-  if (f.hint) el.title = f.hint;
-  el.setAttribute("aria-label", f.label);
-  el.addEventListener("input", () => {
-    let v = el.value;
-    if (f.type === "number") v = v === "" ? "" : Number(v);
-    if (f.type === "select" && f.options.every(([o]) => typeof o === "number")) v = Number(v);
-    onChange(v);
-    setDirty(true);
+/* ---------- Rasm maydoni: yuklash (avtomatik kichraytiriladi) yoki havola ---------- */
+function imageInput(f, value, onChange) {
+  const box = document.createElement("div");
+  box.className = "img-field";
+  box.innerHTML = `<div class="thumb"></div><div class="img-ctrl"><label class="btn sm"><i class="fa-solid fa-upload"></i> Rasm yuklash<input type="file" accept="image/*" hidden></label><button type="button" class="btn sm btn-danger clr">O'chirish</button></div>`;
+  const thumb = $(".thumb", box), clr = $(".clr", box);
+  const set = (u, notify) => {
+    thumb.style.backgroundImage = u ? `url("${u}")` : "";
+    thumb.innerHTML = u ? "" : '<i class="fa-regular fa-image"></i>';
+    clr.classList.toggle("hidden", !u);
+    if (notify) { onChange(u); setDirty(true); }
+  };
+  set(value || "", false);
+  clr.addEventListener("click", () => set("", true));
+  $("input", box).addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      thumb.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+      const data = await shrinkImage(file);
+      const r = await api("/api/upload", { method: "POST", body: JSON.stringify({ data }) });
+      set(r.url, true);
+      toast("Rasm yuklandi. \"Saqlash\"ni bosing.");
+    } catch (err) {
+      set(value || "", false);
+      toast(err.message, true);
+    }
   });
-  return el;
+  return box;
+}
+function shrinkImage(file, max = 1200) {
+  return new Promise((resolve, reject) => {
+    if (!/^image\//.test(file.type)) return reject(new Error("Faqat rasm fayl tanlang"));
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * k);
+      c.height = Math.round(img.height * k);
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      resolve(c.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = () => reject(new Error("Rasmni o'qib bo'lmadi"));
+    img.src = URL.createObjectURL(file);
+  });
 }
 
+/* ---------- Obyekt bloki (oddiy maydonlar) ---------- */
 function objectBlock(b) {
   const obj = ensurePath(DATA, b.path, {});
   const box = document.createElement("section");
@@ -321,8 +450,9 @@ function objectBlock(b) {
   box.innerHTML = `<div class="block-head"><h3>${esc(b.title)}</h3></div><div class="block-body"><div class="grid-fields"></div></div>`;
   const grid = $(".grid-fields", box);
   b.fields.forEach((f) => {
-    const lab = document.createElement("label");
-    if (f.wide || f.type === "textarea") lab.className = "wide";
+    // rasm maydonida ichki <label> bor, shuning uchun tashqi o'ram <div>
+    const lab = document.createElement(f.type === "image" || f.type === "photo" ? "div" : "label");
+    lab.className = (f.type === "image" || f.type === "photo" ? "lbl " : "") + (f.wide || f.type === "textarea" || f.type === "image" ? "wide" : "");
     lab.textContent = f.label;
     lab.appendChild(fieldInput(f, obj[f.key], (v) => { obj[f.key] = v; }));
     grid.appendChild(lab);
@@ -330,6 +460,7 @@ function objectBlock(b) {
   return box;
 }
 
+/* ---------- Ro'yxat bloki (jadval: qo'shish, o'chirish, tartib, qidiruv, Excel'dan qo'yish) ---------- */
 function listBlock(b) {
   const isStrings = b.type === "strings";
   const fields = isStrings ? [F.text("_", b.label || "Qiymat")] : b.fields;
@@ -345,8 +476,9 @@ function listBlock(b) {
         <button class="btn sm btn-primary add" type="button"><i class="fa-solid fa-plus"></i> Qo'shish</button>
       </div>
     </div>
+    ${b.hint ? `<p class="hint top">${esc(b.hint)}</p>` : ""}
     <div class="paste-box hidden">
-      <span class="muted">Excel yoki Google Sheets'dan qatorlarni nusxalab shu yerga qo'ying. Ustunlar tartibi: <b>${fields.filter((f) => f.type !== "photo").map((f) => esc(f.label)).join(" | ")}</b></span>
+      <span class="muted">Excel yoki Google Sheets'dan qatorlarni nusxalab shu yerga qo'ying. Ustunlar tartibi: <b>${fields.filter((f) => f.type !== "photo" && f.type !== "image").map((f) => esc(f.label)).join(" | ")}</b></span>
       <textarea placeholder="Ctrl+V"></textarea>
       <div class="row"><button class="btn sm btn-primary do-append" type="button">Oxiriga qo'shish</button><button class="btn sm btn-danger do-replace" type="button">Hammasini almashtirish</button></div>
     </div>
@@ -419,22 +551,25 @@ function listBlock(b) {
   q.addEventListener("input", filter);
 
   $(".add", box).addEventListener("click", () => {
-    list.push(blankItem());
+    const item = blankItem();
+    if (b.path === "news") { item.id = Date.now().toString(36); item.date = new Date().toISOString().slice(0, 10); }
+    if (b.newFirst) list.unshift(item); else list.push(item);
     setDirty(true);
     q.value = "";
     draw();
-    const last = tbody.lastElementChild;
+    const last = b.newFirst ? tbody.firstElementChild : tbody.lastElementChild;
     last?.scrollIntoView({ block: "center" });
     last?.querySelector("input, textarea, select")?.focus();
   });
 
+  // Excel / Sheets'dan qo'yish (tab bilan ajratilgan qatorlar)
   const pasteBox = $(".paste-box", box);
   $(".paste-toggle", box).addEventListener("click", () => pasteBox.classList.toggle("hidden"));
   const parsePaste = () => $("textarea", pasteBox).value.split(/\r?\n/).filter((l) => l.trim()).map((line) => {
     const cols = line.split("\t");
     if (isStrings) return cols[0].trim();
     const o = blankItem();
-    fields.filter((f) => f.type !== "photo").forEach((f, k) => {
+    fields.filter((f) => f.type !== "photo" && f.type !== "image").forEach((f, k) => {
       let v = (cols[k] ?? "").trim();
       if (f.type === "number") v = v === "" ? "" : Number(v.replace(",", ".")) || 0;
       if (f.type === "select") {
@@ -464,6 +599,7 @@ function listBlock(b) {
   return box;
 }
 
+/* ---------- Foydalanuvchilar (faqat admin) ---------- */
 async function renderUsers(c) {
   c.innerHTML = `
     <section class="block">
@@ -512,6 +648,18 @@ async function renderUsers(c) {
   load();
 }
 
+/* ---------- Fikrlar ---------- */
+async function renderFeedback(c) {
+  c.innerHTML = `<section class="block"><div class="block-head"><h3>"Sahifadagi kontent sizga ma'qul keldimi?" natijalari</h3></div><div class="block-body" id="fbBody">Yuklanmoqda...</div></section>`;
+  try {
+    const r = await api("/api/feedback");
+    const yes = Number(r.yes) || 0, no = Number(r.no) || 0, all = yes + no;
+    const pct = (n) => (all ? Math.round((n / all) * 100) : 0);
+    $("#fbBody").innerHTML = `<div class="fb-stats"><div><b>${yes}</b><span>Ha (${pct(yes)}%)</span></div><div><b>${no}</b><span>Yo'q (${pct(no)}%)</span></div><div><b>${all}</b><span>Jami ovozlar</span></div></div>`;
+  } catch (e) { $("#fbBody").textContent = e.message; }
+}
+
+/* ---------- Zaxira ---------- */
 function renderBackup(c) {
   c.innerHTML = `
     <section class="block">
@@ -545,6 +693,7 @@ function renderBackup(c) {
   });
 }
 
+/* ---------- Boshlash ---------- */
 (async () => {
   try {
     const r = await api("/api/auth");

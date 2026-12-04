@@ -3,154 +3,255 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>F. Jabborov | Taʼlim portali</title>
-  <meta name="description" content="Tuman taʼlim yönalişidagi monitoring va axborot portali: olimpiadalar, ğoliblar, sinov grafiklari va taʼlim tahlili.">
+  <title>Taʼlim portali</title>
+  <meta name="description" content="Tuman ta'lim yo'nalishidagi monitoring va axborot portali: yangiliklar, olimpiadalar, g'oliblar, sinov grafiklari va ta'lim tahlili.">
+  <meta name="theme-color" content="#0068E0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <link rel="stylesheet" href="/css/photos.css">
 </head>
 <body>
 
-<header class="nav" id="nav">
-  <div class="container nav-inner">
-    <a href="#home" class="brand">
-      <span class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></span>
-      <span><strong data-bind="author"></strong><small>Taʼlim portali</small></span>
-    </a>
-    <button class="burger" id="burger" aria-label="Menyu"><i class="fa-solid fa-bars"></i></button>
-    <nav class="menu" id="menu">
-      <a href="#home">Asosiy</a>
-      <a href="#yangi-baholash">Yangi baholaş</a>
-      <a href="#rasmiy">Olimpiadalar</a>
-      <a href="#goliblar">Ğoliblar</a>
-      <a href="#grafik">Grafik</a>
-      <a href="/olimpiada-tahlil.html">Olimpiada tahlili</a>
-      <a href="#otm">OTM tahlili</a>
-      <a href="#baholash">ÇSB</a>
-      <a href="#chorak-tahlil">Çorak tahlili</a>
-      <a href="#akkreditatsiya">Akkreditatsiya</a>
-      <a href="/taqsimot.html">Dars soatlari taqsimoti</a>
-      <a href="#contact" class="menu-cta">Aloqa</a>
-    </nav>
-  </div>
-</header>
+<div class="layout">
+  <!-- ============ YON MENYU ============ -->
+  <aside class="sidebar" id="sidebar" aria-label="Asosiy menyu">
+    <a href="#/" class="logo" data-logo></a>
+    <nav id="sideNav"></nav>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
 
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <span class="badge"><i class="fa-solid fa-location-dot"></i> <span data-bind="district"></span> · <span data-bind="year"></span> öquv yili</span>
-      <h1>Olimpiadalar, tanlovlar va <span class="grad">taʼlim tahlili</span> bir joyda</h1>
-      <p class="lead">Tuman olimpiadasi natijalari, ğolib öquvçilar va ularning ustozlari, sinov grafigi hamda yil davomida ötkaziladigan olimpiada va tanlovlar.</p>
-      <div class="hero-btns">
-        <a href="#goliblar" class="btn btn-primary"><i class="fa-solid fa-medal"></i> Ğoliblar va ustozlar</a>
-        <a href="#olimpiada" class="btn btn-ghost"><i class="fa-solid fa-square-poll-vertical"></i> Natijalar</a>
-        <a href="#grafik" class="btn btn-ghost"><i class="fa-regular fa-calendar"></i> Sinov grafigi</a>
-        <a href="#yangi-baholash" class="btn btn-ghost"><i class="fa-solid fa-star"></i> Yangi baholaş</a>
+  <div class="page-wrap">
+    <!-- ============ SARLAVHA ============ -->
+    <header class="topbar">
+      <button class="icon-btn burger" id="burger" aria-label="Menyu"><i class="fa-solid fa-bars"></i></button>
+      <a href="#/" class="logo logo-mobile" data-logo></a>
+      <div class="top-title"><b data-bind="headerLine1"></b><span data-bind="headerLine2"></span></div>
+      <div class="top-actions">
+        <a class="live hidden" id="liveLink" target="_blank" rel="noopener"><span class="live-ring"><span class="live-dot"></span></span><span><b id="liveLabel">JONLI</b><small>Efir</small></span></a>
+        <a class="top-phone hidden" id="topPhone"><span class="ph-ic"><i class="fa-solid fa-phone"></i></span><span><b id="topPhoneText"></b><small>Qayta aloqa</small></span></a>
+        <button class="txt-btn" id="translitBtn" title="Yozuvni almashtirish">Sh · Ch · O' · G'</button>
+        <button class="icon-btn" id="a11yBtn" title="Ko'rish imkoniyatlari (shrift o'lchami)"><i class="fa-regular fa-eye"></i></button>
+        <a class="btn btn-primary hidden" id="tgBtn" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a>
       </div>
-      <div class="author-card">
-        <div class="avatar" id="avatar"></div>
-        <div><strong data-bind="author"></strong><span><span data-bind="position"></span> · Sayt muallifi</span></div>
-      </div>
-    </div>
-    <div class="tiles">
-      <a href="#olimpiada" class="tile"><i class="fa-solid fa-chart-column"></i><b>Tuman natijalari</b><span>Real vaqt rejimida</span></a>
-      <a href="#goliblar" class="tile"><i class="fa-solid fa-trophy"></i><b>Ğoliblar</b><span>Öquvçi va ustozlar</span></a>
-      <a href="/olimpiada-tahlil.html" class="tile"><i class="fa-solid fa-magnifying-glass-chart"></i><b>Tahlillar</b><span>Maktab va fanlar kesimi</span></a>
-      <a href="#rasmiy" class="tile"><i class="fa-solid fa-list-check"></i><b>Olimpiadalar röyxati</b><span>Vazir buyruği</span></a>
-      <a href="#rasmiy" class="tile"><i class="fa-solid fa-award"></i><b>Körik-tanlovlar</b><span>Rasmiy röyxat</span></a>
-      <a href="#akkreditatsiya" class="tile"><i class="fa-solid fa-file-signature"></i><b>Attestatsiya</b><span>Jadval va röyxatlar</span></a>
-      <a href="/taqsimot.html" class="tile"><i class="fa-solid fa-table-cells"></i><b>Dars soatlari taqsimoti</b><span>3271-nizom asosida avtomatik</span></a>
-      <a href="#chorak-tahlil" class="tile"><i class="fa-solid fa-chart-pie"></i><b>1-çorak yakunlari</b><span>Bilim sifati tahlili</span></a>
-      <a href="#goliblar" class="tile"><i class="fa-solid fa-camera"></i><b>Taqdirlaş marosimi</b><span>Suratlar va ğoliblar</span></a>
-    </div>
-  </div>
-</section>
+    </header>
 
-<section class="section" id="yangi-baholash">
-  <div class="container">
+    <main id="main">
+      <!-- ============ BOSH SAHIFA ============ -->
+      <div class="view" data-view="home">
+        <section class="hero">
+          <div class="hero-top">
+            <h1 data-bind="welcome"></h1>
+            <div class="search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="searchInput" type="search" placeholder="Qidiruv: bo'lim, xizmat, yangilik..." autocomplete="off" aria-label="Qidiruv">
+              <div class="search-results hidden" id="searchResults"></div>
+            </div>
+            <div class="weather hidden" id="weather">
+              <i class="fa-solid fa-sun" id="wIcon"></i>
+              <span><b id="wNow"></b><small id="wRange"></small></span>
+              <span class="w-place" id="wPlace"></span>
+            </div>
+          </div>
+          <div class="hero-cards" id="heroCards"></div>
+        </section>
+
+        <a class="banner hidden" id="banner">
+          <div class="banner-logo" data-logo></div>
+          <div class="banner-body">
+            <span class="banner-eyebrow" id="bnEyebrow"></span>
+            <h2 id="bnTitle"></h2>
+            <p id="bnSub"></p>
+          </div>
+          <div class="banner-num"><b id="bnNum"></b><span><em class="pill hidden" id="bnBadge"></em><span id="bnLabel"></span></span></div>
+        </a>
+
+        <section class="block hidden" id="newsBlock">
+          <div class="block-head"><h2>Yangiliklar</h2><a href="#/yangiliklar" class="more">Barcha yangiliklar</a></div>
+          <div class="news-list" id="newsList"></div>
+        </section>
+
+        <section class="promos hidden" id="promos"></section>
+
+        <section class="block hidden" id="catBlock">
+          <div class="block-head"><h2>Sohalar</h2><a href="#/xizmatlar" class="more">Barcha xizmatlar</a></div>
+          <div class="cat-grid" id="catGrid"></div>
+        </section>
+
+        <section class="block hidden" id="quickBlock">
+          <div class="block-head"><h2>Tezkor xizmatlar va bo'limlar</h2></div>
+          <div class="quick-grid" id="quickGrid"></div>
+        </section>
+
+        <section class="block hidden" id="featBlock">
+          <div class="block-head"><h2>Portal imkoniyatlari</h2></div>
+          <div class="panel feat-grid" id="featGrid"></div>
+        </section>
+
+        <section class="panel stats-block hidden" id="statsBlock">
+          <div class="stats-text">
+            <h2 id="stTitle"></h2>
+            <p id="stText"></p>
+            <div class="chips" id="stChips"></div>
+          </div>
+          <div class="stats-tiles" id="stTiles"></div>
+        </section>
+
+        <section class="block hidden" id="popBlock">
+          <div class="block-head"><h2>Ommabop xizmatlar</h2></div>
+          <div class="pop-grid" id="popGrid"></div>
+        </section>
+
+        <section class="about-block" id="aboutBlock">
+          <div class="about-text">
+            <h2 id="abTitle"></h2>
+            <p class="about-lead" id="abLead"></p>
+            <p id="abText"></p>
+            <h4 class="hidden" id="abDirTitle">Asosiy yo'nalishlar va imkoniyatlar:</h4>
+            <div class="dir-list" id="abDirs"></div>
+          </div>
+          <div class="author-card">
+            <div class="author-head">
+              <div class="avatar" id="avatar"></div>
+              <div><b data-bind="author"></b><span><span data-bind="position"></span> · Portal muallifi</span></div>
+            </div>
+            <div class="motto">“<span data-bind="motto"></span>”</div>
+            <div class="author-btns"><a href="#/haqida" class="btn btn-primary">Men haqimda</a><a class="btn btn-ghost" id="writeMe" target="_blank" rel="noopener">Menga yozing</a></div>
+          </div>
+        </section>
+
+        <section class="feedback" id="feedback">
+          <div class="updated" id="updatedAt"></div>
+          <h4>Sahifadagi kontent sizga ma'qul keldimi?</h4>
+          <div class="fb-btns"><button class="btn btn-ghost" data-vote="yes">Ha</button><button class="btn btn-ghost" data-vote="no">Yo'q</button></div>
+          <p class="muted" id="fbMsg">Fikringiz portalni yanada qulay qilishga yordam beradi</p>
+        </section>
+      </div>
+
+      <!-- ============ YANGILIKLAR SAHIFASI ============ -->
+      <div class="view" data-view="yangiliklar" hidden>
+        <div class="crumbs"><a href="#/">Bosh sahifa</a> / Yangiliklar</div>
+        <h1 class="page-title">Yangiliklar</h1>
+        <div class="news-list" id="newsAll"></div>
+      </div>
+
+      <div class="view" data-view="news" hidden>
+        <div class="crumbs"><a href="#/">Bosh sahifa</a> / <a href="#/yangiliklar">Yangiliklar</a></div>
+        <article class="article" id="article"></article>
+      </div>
+
+      <!-- ============ BARCHA XIZMATLAR ============ -->
+      <div class="view" data-view="xizmatlar" hidden>
+        <div class="crumbs"><a href="#/">Bosh sahifa</a> / Barcha xizmatlar</div>
+        <h1 class="page-title">Barcha xizmatlar</h1>
+        <div class="cat-grid" id="catAll"></div>
+        <div class="quick-grid" id="quickAll" style="margin-top:20px"></div>
+      </div>
+
+      <!-- ============ MEN HAQIMDA ============ -->
+      <div class="view" data-view="haqida" hidden>
+        <div class="crumbs"><a href="#/">Bosh sahifa</a> / Men haqimda</div>
+        <div class="panel profile">
+          <div class="profile-photo" id="profilePhoto"></div>
+          <div>
+            <h1 class="page-title" data-bind="author"></h1>
+            <p class="muted" data-bind="position"></p>
+            <p class="motto-line">“<span data-bind="motto"></span>”</p>
+            <p id="profileAbout"></p>
+            <div class="socials" id="profileSocials"></div>
+          </div>
+        </div>
+      </div>
+
+<section class="view page-sec" id="yangi-baholash" data-view="yangi-baholash" hidden>
+  <div class="crumbs"><a href="#/">Bosh sahifa</a> / Yangi baholash tizimi</div>
+  <div class="sec-inner">
     <div class="sec-head">
-      <span class="eyebrow"><span data-bind="district"></span> · <span data-bind="year"></span> öquv yili</span>
-      <h2>Yangi baholaş tizimi</h2>
-      <p>Joriy öquv yilida tumandagi umumtaʼlim maktablarida 5–11-sinf öquvçilari bilimi yangi tartibda baholanadi. Uşbu bölim maktab rahbarlari va öqituvçilar uçun: tizim nima, qaysi hujjatlarga asoslanadi, qaysi maktablar kiradi va çorak davomida nimalar rejalaştirilgan.</p>
+      <span class="eyebrow"><span data-bind="district"></span> · <span data-bind="year"></span> o'quv yili</span>
+      <h2>Yangi baholash tizimi</h2>
+      <p>Joriy o'quv yilida tumandagi umumta'lim maktablarida 5–11-sinf o'quvchilari bilimi yangi tartibda baholanadi. Ushbu bo'lim maktab rahbarlari va o'qituvchilar uchun: tizim nima, qaysi hujjatlarga asoslanadi, qaysi maktablar kiradi va chorak davomida nimalar rejalashtirilgan.</p>
     </div>
     <div class="stats" id="naStats"></div>
-    <h3 class="sub-title">Yangi baholaş tizimi nima?</h3>
+    <h3 class="sub-title">Yangi baholash tizimi nima?</h3>
     <div class="cards cards-4" id="naCards"></div>
   </div>
 </section>
 
-<section class="section alt" id="directions">
-  <div class="container">
+<section class="view page-sec" id="directions" data-view="directions" hidden>
+  <div class="crumbs"><a href="#/">Bosh sahifa</a> / Asosiy yo'nalishlar</div>
+  <div class="sec-inner">
     <div class="sec-head center">
-      <span class="eyebrow">Asosiy yönalişlar</span>
-      <h2>Taʼlim jarayonlarini rivojlantiriş</h2>
+      <span class="eyebrow">Asosiy yo'nalishlar</span>
+      <h2>Ta'lim jarayonlarini rivojlantirish</h2>
     </div>
     <div class="cards cards-3" id="dirCards"></div>
   </div>
 </section>
 
-<section class="section" id="rasmiy">
-  <div class="container">
+<section class="view page-sec" id="rasmiy" data-view="rasmiy" hidden>
+  <div class="crumbs"><a href="#/">Bosh sahifa</a> / Olimpiadalar ro'yxati</div>
+  <div class="sec-inner">
     <div class="sec-head">
-      <span class="eyebrow">Vazir buyruği</span>
-      <h2>Olimpiadalar, körik-tanlovlar va musobaqalar röyxati</h2>
-      <p>Öqituvçilarning bazaviy tarif stavkalariga direktor jamğarmasi hisobidan oylik ustama belgilaşda öquvçilarning iştiroki natijalari inobatga olinadigan tadbirlar.</p>
+      <span class="eyebrow">Vazir buyrug'i</span>
+      <h2>Olimpiadalar, ko'rik-tanlovlar va musobaqalar ro'yxati</h2>
+      <p>O'qituvchilarning bazaviy tarif stavkalariga direktor jamg'armasi hisobidan oylik ustama belgilashda o'quvchilarning ishtiroki natijalari inobatga olinadigan tadbirlar.</p>
     </div>
     <div class="tabs" data-tabs="official">
       <button class="tab active" data-tab="olympiads">Fan olimpiadalari (<span id="cntOly"></span>)</button>
-      <button class="tab" data-tab="contests">Körik-tanlov va musobaqalar (<span id="cntCon"></span>)</button>
+      <button class="tab" data-tab="contests">Ko'rik-tanlov va musobaqalar (<span id="cntCon"></span>)</button>
     </div>
     <ol class="official-list" id="officialList"></ol>
     <p class="note" id="officialSource"></p>
   </div>
 </section>
 
-<section class="section alt" id="goliblar">
-  <div class="container">
+<section class="view page-sec" id="goliblar" data-view="goliblar" hidden>
+  <div class="crumbs"><a href="#/">Bosh sahifa</a> / G'oliblar va ustozlar</div>
+  <div class="sec-inner">
     <div class="sec-head">
-      <span class="eyebrow"><span data-bind="year"></span> · tuman bosqiçi</span>
-      <h2>Ğolib öquvçilar va ularning ustozlari</h2>
-      <p>Fan va sinf kesimida 1–3-örinni egallagan öquvçilar hamda ularni tayyorlagan fan öqituvçilari.</p>
+      <span class="eyebrow"><span data-bind="year"></span> · tuman bosqichi</span>
+      <h2>G'olib o'quvchilar va ularning ustozlari</h2>
+      <p>Fan va sinf kesimida 1–3-o'rinni egallagan o'quvchilar hamda ularni tayyorlagan fan o'qituvchilari. <a href="/olimpiada-tahlil.html" style="color:var(--primary);font-weight:600">Natijalar tahlili →</a></p>
     </div>
     <div class="stats" id="winStats"></div>
     <div class="toolbar">
       <div class="tabs" data-tabs="winners">
-        <button class="tab active" data-tab="students">Öquvçilar</button>
+        <button class="tab active" data-tab="students">O'quvchilar</button>
         <button class="tab" data-tab="teachers">Ustozlar</button>
       </div>
-      <select id="winSubject"><option value="">Barça fanlar</option></select>
-      <select id="winGrade"><option value="">Barça sinflar</option></select>
+      <select id="winSubject"><option value="">Barcha fanlar</option></select>
+      <select id="winGrade"><option value="">Barcha sinflar</option></select>
     </div>
     <div class="chips" id="winChips">
       <button class="chip active" data-place="">Hammasi</button>
-      <button class="chip" data-place="1">I örin</button>
-      <button class="chip" data-place="2">II örin</button>
-      <button class="chip" data-place="3">III örin</button>
+      <button class="chip" data-place="1">I o'rin</button>
+      <button class="chip" data-place="2">II o'rin</button>
+      <button class="chip" data-place="3">III o'rin</button>
     </div>
     <div class="win-grid" id="winList"></div>
-    <div class="center"><button class="btn btn-ghost" id="winMore">Yana körsatiş</button></div>
+    <div class="center"><button class="btn btn-ghost" id="winMore">Yana ko'rsatish</button></div>
   </div>
 </section>
 
-<section class="section" id="olimpiada">
-  <div class="container">
+<section class="view page-sec" id="olimpiada" data-view="olimpiada" hidden>
+  <div class="crumbs"><a href="#/">Bosh sahifa</a> / Olimpiada natijalari</div>
+  <div class="sec-inner">
     <div class="sec-head">
       <span class="eyebrow"><span class="live-dot"></span> Real vaqt rejimi</span>
       <h2>Olimpiada natijalari tizimi</h2>
-      <p>Uşbu oynaga Google Sheets / Google Apps Script orqali eʼlon qilingan natijalar avtomatik yuklanadi.</p>
+      <p>Ushbu oynaga Google Sheets / Google Apps Script orqali e'lon qilingan natijalar avtomatik yuklanadi.</p>
     </div>
-    <p style="margin-bottom:18px"><a href="/olimpiada-tahlil.html" class="btn btn-primary"><i class="fa-solid fa-chart-line"></i> Natijalar chuqur tahlili</a></p>
     <div class="results-frame" id="resultsFrame">
-      <div class="empty"><i class="fa-solid fa-satellite-dish"></i><p>Natijalar hali eʼlon qilinmagan. Olimpiada yakunlangaç şu yerda körinadi.</p></div>
+      <div class="empty"><i class="fa-solid fa-satellite-dish"></i><p>Natijalar hali e'lon qilinmagan. Olimpiada yakunlangach shu yerda ko'rinadi.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section alt" id="grafik">
-  <div class="container">
+<section class="view page-sec" id="grafik" data-view="grafik" hidden>
+  <div class="crumbs"><a href="#/">Bosh sahifa</a> / Olimpiada grafigi</div>
+  <div class="sec-inner">
     <div class="sec-head">
       <span class="eyebrow">Asosiy olimpiada</span>
       <h2 id="schTitle"></h2>
@@ -162,11 +263,11 @@
         <h3 id="nextExamSubject">—</h3>
         <p><i class="fa-regular fa-calendar"></i> <span id="nextExamDate"></span> &nbsp; <i class="fa-regular fa-clock"></i> <span id="nextExamTime"></span> &nbsp; <i class="fa-solid fa-users"></i> <span id="nextExamShift"></span></p>
       </div>
-      <div class="countdown"><span id="countdownLabel">Boşlanişiga</span><strong id="liveCountdownTimer">—</strong></div>
+      <div class="countdown"><span id="countdownLabel">Boshlanishiga</span><strong id="liveCountdownTimer">—</strong></div>
     </div>
     <div class="toolbar">
       <div class="chips" id="gradeChips"></div>
-      <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="subjectSearchInput" placeholder="Fan böyiça qidiriş..."></div>
+      <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="subjectSearchInput" placeholder="Fan bo'yicha qidirish..."></div>
       <div class="tabs small" data-tabs="view">
         <button class="tab active" data-tab="cards"><i class="fa-solid fa-grip"></i> Kartalar</button>
         <button class="tab" data-tab="table"><i class="fa-solid fa-table"></i> Jadval</button>
@@ -176,111 +277,118 @@
     <div id="cardsDeckContainer" class="exam-grid"></div>
     <div id="tableDeckContainer" class="table-wrap hidden">
       <table>
-        <thead><tr><th>Sana</th><th>Kun</th><th>Fan</th><th>Smena va sinf</th><th>Vaqt oraliği</th><th>Davomiyligi</th><th>Savollar / ball</th><th>Holati</th></tr></thead>
+        <thead><tr><th>Sana</th><th>Kun</th><th>Fan</th><th>Smena va sinf</th><th>Vaqt oralig'i</th><th>Davomiyligi</th><th>Savollar / ball</th><th>Holati</th></tr></thead>
         <tbody id="masterTableBody"></tbody>
       </table>
     </div>
-    <div class="rule"><i class="fa-solid fa-circle-info"></i> <b>Tuman (şahar) bosqiçi ötkaziliş nizomi:</b> <span id="schRule"></span></div>
+    <div class="rule"><i class="fa-solid fa-circle-info"></i> <b>Tuman (shahar) bosqichi o'tkazilish nizomi:</b> <span id="schRule"></span></div>
   </div>
 </section>
 
-<section class="section" id="otm">
-  <div class="container">
+<section class="view page-sec" id="otm" data-view="otm" hidden>
+  <div class="crumbs"><a href="#/">Bosh sahifa</a> / OTMga kirish tahlili</div>
+  <div class="sec-inner">
     <div class="sec-head">
-      <span class="eyebrow">Dastlabki maʼlumotlar tahlili</span>
-      <h2>OTMga kiriş tahlili</h2>
-      <p>Tuman bitiruvçilarining sönggi ikki yildagi natijalari tahlili.</p>
+      <span class="eyebrow">Dastlabki ma'lumotlar tahlili</span>
+      <h2>OTMga kirish tahlili</h2>
+      <p>Tuman bitiruvchilarining so'nggi ikki yildagi natijalari tahlili.</p>
     </div>
     <div class="cards cards-3" id="otmCards"></div>
     <div class="charts">
-      <div class="chart-card"><h4>Grant va şartnoma</h4><canvas id="chartAdmit"></canvas></div>
-      <div class="chart-card"><h4>OTM turlari böyiça (%)</h4><canvas id="chartTypes"></canvas></div>
+      <div class="chart-card"><h4>Grant va shartnoma</h4><canvas id="chartAdmit"></canvas></div>
+      <div class="chart-card"><h4>OTM turlari bo'yicha (%)</h4><canvas id="chartTypes"></canvas></div>
     </div>
   </div>
 </section>
 
-<section class="section alt" id="baholash">
-  <div class="container">
+<section class="view page-sec" id="baholash" data-view="baholash" hidden>
+  <div class="crumbs"><a href="#/">Bosh sahifa</a> / Onlayn ChSB grafigi</div>
+  <div class="sec-inner">
     <div class="sec-head">
       <span class="eyebrow">MMTB rasmiy reja-jadvali</span>
-      <h2>1-çorak onlayn ÇSB topşiriş grafigi</h2>
+      <h2>1-chorak onlayn ChSB topshirish grafigi</h2>
       <p id="chsbIntro"></p>
     </div>
     <div class="stats" id="chsbStats"></div>
     <div class="tabs" data-tabs="chsb">
-      <button class="tab active" data-tab="jadval">1-ÇSB sinov jadvali</button>
-      <button class="tab" data-tab="maktablar">Maktablar röyxati va manzillari</button>
+      <button class="tab active" data-tab="jadval">1-ChSB sinov jadvali</button>
+      <button class="tab" data-tab="maktablar">Maktablar ro'yxati va manzillari</button>
     </div>
     <div id="tab-jadval" class="timeline"></div>
     <div id="tab-maktablar" class="hidden">
-      <div class="search wide"><i class="fa-solid fa-magnifying-glass"></i><input id="schoolSearchInput" placeholder="Maktab nomi yoki manzil böyiça qidiriş..."></div>
+      <div class="search wide"><i class="fa-solid fa-magnifying-glass"></i><input id="schoolSearchInput" placeholder="Maktab nomi yoki manzil bo'yicha qidirish..."></div>
       <div class="table-wrap"><table><thead><tr><th>№</th><th>Maktab nomi</th><th>Manzil</th><th>Sinflar soni</th></tr></thead><tbody id="schoolsTableBody"></tbody></table></div>
-      <p class="note hidden" id="noSchoolMatch">Heç narsa topilmadi.</p>
+      <p class="note hidden" id="noSchoolMatch">Hech narsa topilmadi.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="chorak-tahlil">
-  <div class="container">
+<section class="view page-sec" id="chorak-tahlil" data-view="chorak-tahlil" hidden>
+  <div class="crumbs"><a href="#/">Bosh sahifa</a> / Chorak tahlili</div>
+  <div class="sec-inner">
     <div class="sec-head">
-      <span class="eyebrow"><span data-bind="district"></span> · 1-çorak yakunlari</span>
-      <h2>Öquvçilar bilim darajasi tahlili</h2>
-      <p>Bilim sifati — aʼlo (5) va yaxşi (4) baho olgan öquvçilar sonining barça fanlardan baho olgan öquvçilar soniga nisbati.</p>
+      <span class="eyebrow"><span data-bind="district"></span> · 1-chorak yakunlari</span>
+      <h2>O'quvchilar bilim darajasi tahlili</h2>
+      <p>Bilim sifati — a'lo (5) va yaxshi (4) baho olgan o'quvchilar sonining barcha fanlardan baho olgan o'quvchilar soniga nisbati.</p>
     </div>
     <div class="formula" id="qFormula"></div>
     <div class="stats" id="qStats"></div>
-    <div class="callout"><i class="fa-solid fa-triangle-exclamation"></i> Baʼzi sinflarda bilim sifati 0% ga yaqin yoki 0% ga teng bölişi mumkin. Bu sinfda aʼlo va yaxşi baho olgan öquvçi yöqligini bildiradi.</div>
+    <div class="callout"><i class="fa-solid fa-triangle-exclamation"></i> Ba'zi sinflarda bilim sifati 0% ga yaqin yoki 0% ga teng bo'lishi mumkin. Bu sinfda a'lo va yaxshi baho olgan o'quvchi yo'qligini bildiradi.</div>
     <div class="table-wrap">
-      <table><thead><tr><th>№</th><th>Maktab</th><th>Aʼlo (5)</th><th>Yaxşi (4)</th><th>Baho olganlar</th><th>Bilim sifati</th></tr></thead><tbody id="qTable"></tbody></table>
+      <table><thead><tr><th>№</th><th>Maktab</th><th>A'lo (5)</th><th>Yaxshi (4)</th><th>Baho olganlar</th><th>Bilim sifati</th></tr></thead><tbody id="qTable"></tbody></table>
     </div>
   </div>
 </section>
 
-<section class="section alt" id="akkreditatsiya">
-  <div class="container">
+<section class="view page-sec" id="akkreditatsiya" data-view="akkreditatsiya" hidden>
+  <div class="crumbs"><a href="#/">Bosh sahifa</a> / Akkreditatsiya</div>
+  <div class="sec-inner">
     <div class="sec-head">
       <span class="eyebrow">MMTB rasmiy reja-grafigi</span>
-      <h2>Akkreditatsiya va taşqi baholaş (2026-yil)</h2>
+      <h2>Akkreditatsiya va tashqi baholash (2026-yil)</h2>
       <p id="accIntro"></p>
     </div>
     <div class="stats" id="accStats"></div>
     <div class="tabs" data-tabs="acc">
-      <button class="tab active" data-tab="reja">Taşkilotlar rejasi</button>
+      <button class="tab active" data-tab="reja">Tashkilotlar rejasi</button>
       <button class="tab" data-tab="ekspert">Ekspertlar</button>
     </div>
     <div id="tab-reja">
-      <div class="search wide"><i class="fa-solid fa-magnifying-glass"></i><input id="orgSearch" placeholder="Taşkilot yoki rahbar böyiça qidiriş..."></div>
-      <div class="table-wrap"><table><thead><tr><th>T/r</th><th>Taşkilotning töliq nomi</th><th>Rahbar F.I.Ş.</th><th>Içki baholaş</th><th>Taşqi baholaş (attestatsiya)</th></tr></thead><tbody id="orgsBody"></tbody></table></div>
+      <div class="search wide"><i class="fa-solid fa-magnifying-glass"></i><input id="orgSearch" placeholder="Tashkilot yoki rahbar bo'yicha qidirish..."></div>
+      <div class="table-wrap"><table><thead><tr><th>T/r</th><th>Tashkilotning to'liq nomi</th><th>Rahbar F.I.Sh.</th><th>Ichki baholash</th><th>Tashqi baholash (attestatsiya)</th></tr></thead><tbody id="orgsBody"></tbody></table></div>
     </div>
     <div id="tab-ekspert" class="hidden">
       <div class="toolbar">
         <div class="chips">
-          <button class="chip active" data-exp="">Barçasi (<span id="eAll"></span>)</button>
+          <button class="chip active" data-exp="">Barchasi (<span id="eAll"></span>)</button>
           <button class="chip" data-exp="sch">Maktablar (<span id="eSch"></span>)</button>
           <button class="chip" data-exp="mtt">DMTT (<span id="eMtt"></span>)</button>
         </div>
-        <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="expSearch" placeholder="Ekspert qidiriş..."></div>
+        <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="expSearch" placeholder="Ekspert qidirish..."></div>
       </div>
-      <div class="table-wrap"><table><thead><tr><th>№</th><th>F.I.Ş.</th><th>Iş joyi</th><th>Yönaliş / fan</th></tr></thead><tbody id="expertsBody"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>№</th><th>F.I.Sh.</th><th>Ish joyi</th><th>Yo'nalish / fan</th></tr></thead><tbody id="expertsBody"></tbody></table></div>
     </div>
   </div>
 </section>
 
-<footer class="footer" id="contact">
-  <div class="container footer-grid">
-    <div>
-      <h3 data-bind="author"></h3>
-      <p class="muted" data-bind="position"></p>
-      <p class="motto" data-bind="motto"></p>
-      <p class="muted" data-bind="about"></p>
-    </div>
-    <div>
-      <h4>Rasmiy boğlaniş va ijtimoiy tarmoqlar</h4>
-      <div class="socials" id="socials"></div>
-    </div>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" id="contact">
+      <div class="footer-top">
+        <a href="#/" class="logo logo-dark" data-logo></a>
+        <p class="f-title"><span data-bind="headerLine1"></span></p>
+        <p class="muted" data-bind="about"></p>
+      </div>
+      <div class="footer-cols" id="footerCols"></div>
+      <div class="footer-bottom">
+        <div class="socials" id="footerSocials"></div>
+        <p class="muted">© <span id="year"></span> <span data-bind="author"></span>. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </footer>
   </div>
-  <div class="container copy">© 2026 <span data-bind="author"></span>. Barça huquqlar himoyalangan.</div>
-</footer>
+</div>
 
 <button class="to-top" id="toTop" aria-label="Yuqoriga"><i class="fa-solid fa-arrow-up"></i></button>
 
