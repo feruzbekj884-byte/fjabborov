@@ -700,14 +700,14 @@ function renderUniversity(U) {
     new Chart($("#chartAdmit"), {
       type: "bar",
       data: { labels: adm.map((a) => a.year), datasets: [
-        { label: "Grant", data: adm.map((a) => num(a.grant)), backgroundColor: "#0068e0", borderRadius: 8 },
+        { label: "Grant", data: adm.map((a) => num(a.grant)), backgroundColor: "#0f2a5c", borderRadius: 8 },
         { label: "Shartnoma", data: adm.map((a) => num(a.contract)), backgroundColor: "#0ea5e9", borderRadius: 8 }
       ] },
       options: { responsive: true, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true, grid: { color: "#e2e8f0" } }, x: { grid: { display: false } } } }
     });
     new Chart($("#chartTypes"), {
       type: "doughnut",
-      data: { labels: types.map((t) => t.label), datasets: [{ data: types.map((t) => num(t.value)), backgroundColor: ["#0068e0", "#f59e0b", "#0ea5e9", "#16a34a", "#dc2626", "#7c3aed"], borderWidth: 0 }] },
+      data: { labels: types.map((t) => t.label), datasets: [{ data: types.map((t) => num(t.value)), backgroundColor: ["#0f2a5c", "#f59e0b", "#0ea5e9", "#16a34a", "#dc2626", "#7c3aed"], borderWidth: 0 }] },
       options: { responsive: true, cutout: "62%", plugins: { legend: { position: "bottom" } } }
     });
   }, { rootMargin: "200px" });

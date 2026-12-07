@@ -55,7 +55,7 @@
 .hd-card b { display: block; font-size: 28px; font-weight: 800; margin: 4px 0; }
 .hd-card span { font-size: 13px; opacity: .92; }
 .hd-card.c1 { background: linear-gradient(135deg, #f59e0b, #ea580c); }
-.hd-card.c2 { background: linear-gradient(135deg, #0068e0, #0ea5e9); }
+.hd-card.c2 { background: linear-gradient(135deg, #0f2a5c, #12408c); }
 .hd-card.c3 { background: linear-gradient(135deg, #16a34a, #0d9488); }
 .hd-card.c4 { background: linear-gradient(135deg, #7c3aed, #c026d3); }
 
@@ -131,3 +131,8 @@
   .hd-mini { width: 100%; }
   .hd-mini span { flex: 1; }
 }
+/* umamatov uslubi: statistika kartalari navy fon ustiga chiqib turadi */
+#hududiy .sec-head { padding-bottom: 80px; }
+#hududiyApp > .hd-stats:first-child { margin-top: -78px; position: relative; }
+#hududiyApp > .hd-stats .stat { background: #fff; box-shadow: 0 10px 28px -16px rgba(15, 23, 42, .45); }
+#hududiyApp > .hd-stats .stat.me { background: #fff7ed; }
