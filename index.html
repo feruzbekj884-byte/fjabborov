@@ -54,9 +54,19 @@
               <div class="search-results hidden" id="searchResults"></div>
             </div>
             <div class="weather hidden" id="weather">
-              <i class="fa-solid fa-sun" id="wIcon"></i>
-              <span><b id="wNow"></b><small id="wRange"></small></span>
-              <span class="w-place" id="wPlace"></span>
+              <span class="w-ic" id="wIcon" aria-hidden="true"></span>
+              <div class="w-info">
+                <div class="w-pills">
+                  <span class="w-pill" id="wPlace">Xorazm v.</span>
+                  <span class="w-pill dark" id="wAir"><i class="fa-solid fa-wind"></i> <span id="wAirVal"></span></span>
+                </div>
+                <div class="w-temp">
+                  <span class="w-now" id="wNowBox" hidden><b id="wNow">--°</b><small>hozir</small></span>
+                  <span class="w-part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span id="wMax">--°</span></span>
+                  <span class="w-dash">–</span>
+                  <span class="w-part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span id="wMin">--°</span></span>
+                </div>
+              </div>
             </div>
           </div>
           <div class="hero-cards" id="heroCards"></div>
@@ -421,6 +431,7 @@
 <button class="to-top" id="toTop" aria-label="Yuqoriga"><i class="fa-solid fa-arrow-up"></i></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+<script src="/js/weather.js" defer></script>
 <script src="/js/hududiy.js" defer></script>
 <script src="/js/hujjatlar.js" defer></script>
 <script src="/js/main.js" defer></script>

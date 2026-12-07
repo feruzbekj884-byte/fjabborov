@@ -398,20 +398,16 @@ function initSearch(D) {
 }
 
 /* ---------- Ob-havo (open-meteo.com, kalitsiz) ---------- */
+// Koordinata kiritilmagan bo'lsa — Tuproqqal'a tumani (Pitnak)
 function initWeather(S) {
+  if (!window.Weather) return;
   const lat = parseFloat(S.weatherLat), lon = parseFloat(S.weatherLon);
-  if (!isFinite(lat) || !isFinite(lon)) return;
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto`;
-  fetch(url).then((r) => r.json()).then((w) => {
-    const code = w.current?.weather_code ?? 0;
-    const ic = code === 0 ? "fa-sun" : code <= 3 ? "fa-cloud-sun" : code <= 48 ? "fa-smog" : code <= 67 || (code >= 80 && code <= 82) ? "fa-cloud-rain" : code <= 77 || code >= 85 && code <= 86 ? "fa-snowflake" : "fa-cloud-bolt";
-    $("#wIcon").className = "fa-solid " + ic;
-    $("#wNow").textContent = Math.round(w.current.temperature_2m) + "°";
-    $("#wRange").textContent = `↑ ${Math.round(w.daily.temperature_2m_max[0])}° — ↓ ${Math.round(w.daily.temperature_2m_min[0])}°`;
-    $("#wPlace").textContent = S.weatherPlace || "";
-    show($("#wPlace"), S.weatherPlace);
-    $("#weather").classList.remove("hidden");
-  }).catch(() => {});
+  const own = isFinite(lat) && isFinite(lon);
+  window.Weather.start({
+    lat: own ? lat : 41.14, lon: own ? lon : 61.40,
+    place: S.weatherPlace || "Xorazm v.",
+    area: String(S.regionDistrict || "Tuproqqal'a").replace(/ tumani$/i, "")
+  });
 }
 
 /* ---------- Yozuv: yangi alifbo (ş ç ö ğ ʼ) / eski lotin (sh ch o' g') / kirill ---------- */

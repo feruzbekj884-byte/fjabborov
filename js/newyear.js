@@ -37,34 +37,26 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", placeTree); else placeTree();
 
-  // Qor
+  // Qor: mayda yaltiroq nuqtalar va katta 6 qirrali parchalar (faqat CSS animatsiya — yengil)
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const c = document.createElement("canvas");
-  c.id = "nySnow";
-  document.addEventListener("DOMContentLoaded", () => document.body.appendChild(c));
-  if (document.body) document.body.appendChild(c);
-  const ctx = c.getContext("2d");
-  let W = 0, H = 0, flakes = [], raf = 0;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const resize = () => {
-    W = innerWidth; H = innerHeight;
-    c.width = W * dpr; c.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(70, W / 18));
-    flakes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, s: .35 + Math.random() * .9, w: Math.random() * 6.28 }));
-  };
-  const tick = () => {
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "rgba(147, 197, 253, .85)";
-    for (const f of flakes) {
-      f.y += f.s; f.w += .012; f.x += Math.sin(f.w) * .4;
-      if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+  const addSnow = () => {
+    if (document.getElementById("nySnow")) return;
+    const box = document.createElement("div");
+    box.id = "nySnow";
+    box.setAttribute("aria-hidden", "true");
+    const n = innerWidth < 700 ? 30 : 48;
+    let html = "";
+    for (let k = 0; k < n; k++) {
+      const big = k % 3 === 0;
+      const size = big ? 11 + Math.random() * 8 : 4 + Math.random() * 4;
+      const fall = 9 + Math.random() * 10;
+      html += `<i style="left:${(((k + Math.random()) * 100) / n).toFixed(2)}%;animation-duration:${fall.toFixed(1)}s;animation-delay:${(-Math.random() * fall).toFixed(1)}s">` +
+        `<b class="${big ? "f" : "d"}" style="width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;opacity:${(0.65 + Math.random() * 0.35).toFixed(2)};animation-duration:${(2.5 + Math.random() * 3).toFixed(1)}s"></b></i>`;
     }
-    raf = requestAnimationFrame(tick);
+    box.innerHTML = html;
+    document.body.appendChild(box);
+    // Sahifa ko'rinmayotganda animatsiyani to'xtatamiz
+    document.addEventListener("visibilitychange", () => box.classList.toggle("paused", document.hidden));
   };
-  resize();
-  addEventListener("resize", resize, { passive: true });
-  document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(tick); });
-  raf = requestAnimationFrame(tick);
+  if (document.body) addSnow(); else document.addEventListener("DOMContentLoaded", addSnow);
 })();

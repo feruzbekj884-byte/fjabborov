@@ -8,8 +8,19 @@ html.ny .logo-mark::before {
   filter: drop-shadow(0 2px 2px rgba(0,0,0,.18));
 }
 
-/* Qor yog'ishi */
-#nySnow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+/* Qor yog'ishi: nuqtalar (.d) va 6 qirrali parchalar (.f) */
+#nySnow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 60; }
+#nySnow i { position: absolute; top: -26px; display: block; animation: nyFall linear infinite; will-change: transform; }
+#nySnow b { display: block; border-radius: 50%; animation: nySway ease-in-out infinite alternate; }
+#nySnow b.d { background: #b5d9fb; box-shadow: 0 0 0 1px rgba(255,255,255,.9), 0 0 5px rgba(90,168,238,.55); }
+#nySnow b.f {
+  border-radius: 0; filter: drop-shadow(0 0 2px #fff);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='%235aa8ee' stroke-width='1.7' stroke-linecap='round' fill='none'%3E%3Cg id='r'%3E%3Cpath d='M0-10.5V10.5'/%3E%3Cpath d='M-3.2-7.6L0-4.6L3.2-7.6M-3.2 7.6L0 4.6L3.2 7.6'/%3E%3C/g%3E%3Cuse href='%23r' transform='rotate(60)'/%3E%3Cuse href='%23r' transform='rotate(-60)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+}
+#nySnow.paused i, #nySnow.paused b { animation-play-state: paused; }
+@keyframes nyFall { to { transform: translate3d(0, calc(100vh + 52px), 0); } }
+@keyframes nySway { from { transform: translateX(-16px) rotate(-30deg); } to { transform: translateX(16px) rotate(60deg); } }
+@media print { #nySnow { display: none; } }
 
 /* Footer ustidagi archa */
 .ny-tree { display: none; }
