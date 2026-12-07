@@ -26,9 +26,11 @@
   function prep() {
     R = D.results.map((b) => {
       const rows = b.rows.map((r) => { const x = r.slice(); x.rk = 0; return x; });
-      const part = rows.filter((r) => !r[6] && r[5] != null).sort((a, c) => c[5] - a[5]);
+      // Rasmiy o'rin (r[7]) bo'lsa — shu tartib, aks holda ball bo'yicha
+      const official = rows.some((r) => typeof r[7] === "number");
+      const part = rows.filter((r) => !r[6] && r[5] != null).sort((a, c) => (official ? (a[7] || 999) - (c[7] || 999) : 0) || c[5] - a[5]);
       let rank = 0, prev = null;
-      part.forEach((r, i) => { if (r[5] !== prev) { rank = i + 1; prev = r[5]; } r.rk = rank; });
+      part.forEach((r, i) => { if (official && typeof r[7] === "number") { r.rk = r[7]; return; } if (r[5] !== prev) { rank = i + 1; prev = r[5]; } r.rk = rank; });
       const np = rows.filter((r) => r[6] || r[5] == null);
       const n = part.length;
       return {
@@ -252,7 +254,7 @@
     const view = S.tab === "me" ? meView() : S.tab === "tt" ? ttView() : S.tab === "sv" ? svView() : fsView();
     root.innerHTML = statsHtml() + `<div class="tabs hd-tabs">${tabs.map(([k, i, l]) => `<button class="tab ${k === S.tab ? "active" : ""}" data-tab="${k}"><i class="fa-solid ${i}"></i> ${esc(l)}</button>`).join("")}</div>
       <div class="hd-view">${view}</div>
-      <p class="note hd-src"><i class="fa-solid fa-circle-info"></i> Manba: Xorazm viloyati Ta'lim va ilm-fan boshqarmasining rasmiy qarorlari (ma'lumotlar umamatov.uz ochiq ma'lumotlaridan olinadi). Oxirgi yangilanish: ${dt(D.updated)}.</p>`;
+      <p class="note hd-src"><i class="fa-solid fa-circle-info"></i> Manba: Xorazm viloyati Ta'lim va ilm-fan boshqarmasining qaydnoma va qarorlari. O'rinlar — rasmiy reyting bo'yicha (teng ballda qo'shimcha mezon bilan). Ma'lumotlar holati: ${dt(D.updated)}.</p>`;
     window.applyTranslit?.();
   }
 
@@ -285,7 +287,7 @@
   }
 
   async function load() {
-    for (const u of ["/api/hududiy", "/data/hududiy-natijalar.json"]) {
+    for (const u of ["/data/hududiy-natijalar.json?v=" + (window.HD_VER || "1")]) {
       try {
         const r = await fetch(u);
         if (r.ok) { const d = await r.json(); if (d && Array.isArray(d.results)) return d; }
