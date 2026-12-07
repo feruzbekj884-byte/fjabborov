@@ -41,6 +41,7 @@ const PAGES = [
   { id: "directions", title: "Asosiy yo'nalishlar", icon: "fa-compass" },
   { id: "rasmiy", title: "Olimpiadalar ro'yxati", icon: "fa-list-check" },
   { id: "hududiy", title: "Hududiy bosqich natijalari", icon: "fa-ranking-star" },
+  { id: "hujjatlar", title: "Ta'limga oid rasmiy hujjatlar", icon: "fa-file-contract" },
   { id: "goliblar", title: "G'oliblar va ustozlar", icon: "fa-trophy" },
   { id: "olimpiada", title: "Olimpiada natijalari", icon: "fa-square-poll-vertical" },
   { id: "grafik", title: "Olimpiada grafigi", icon: "fa-calendar-days" },
@@ -71,6 +72,7 @@ function route() {
   $$(".view").forEach((v) => { v.hidden = v.dataset.view !== view; });
   $$("#sideNav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#/" + (view === "home" ? "" : view)));
   if (view === "news") renderArticle(arg);
+  if (view === "hujjatlar" && window.Hujjatlar) window.Hujjatlar.mount($("#hujjatlarApp"));
   if (view === "hududiy" && window.Hududiy) window.Hududiy.mount($("#hududiyApp"), { district: hdDistrict() });
   const page = PAGES.find((p) => p.id === view);
   const S = (DATA && DATA.site) || {};
@@ -138,7 +140,7 @@ function renderChrome(D) {
   $$("[data-logo]").forEach((el) => { el.innerHTML = el.classList.contains("logo") ? logoHtml : `<span class="logo">${logoHtml}</span>`; });
 
   // Yon menyu: asosiy sahifalar + admin qo'shgan guruhlar
-  const counts = { yangiliklar: arr(D.news).length, goliblar: arr(D.winners).length, akkreditatsiya: arr(D.accreditation?.orgs).length };
+  const counts = { yangiliklar: arr(D.news).length, goliblar: arr(D.winners).length, akkreditatsiya: arr(D.accreditation?.orgs).length, hujjatlar: 105 };
   let html = `<div class="side-group">Bo'limlar</div><a href="#/">Bosh sahifa</a>` +
     PAGES.map((p) => `<a href="#/${p.id}">${esc(p.title)}${counts[p.id] ? `<span class="cnt">${counts[p.id]}</span>` : ""}</a>`).join("");
   html += `<div class="side-group">Xizmatlar</div>` + EXTRA_PAGES.map((p) => `<a href="${p.href}">${esc(p.title)}</a>`).join("");
