@@ -195,10 +195,20 @@ const COLORS = ["amber", "blue", "sky", "orange", "green", "indigo", "teal", "pu
 function renderHome(D) {
   const H = D.home || {};
   // Xizmat kartalari
-  $("#heroCards").innerHTML = arr(H.heroCards).filter((c) => c && c.title).map((c, i) => `
+  const own = [
+    { title: "Hududiy bosqich natijalari", icon: "fa-medal", color: "amber", badge: "Yangi", link: "hududiy" },
+    { title: "Ta'limga oid rasmiy hujjatlar", icon: "fa-file-contract", color: "blue", badge: "105 ta", link: "hujjatlar" },
+    { title: "G'oliblar va ustozlar", icon: "fa-trophy", color: "orange", link: "goliblar" },
+    { title: "Olimpiada grafigi", icon: "fa-calendar-days", color: "sky", link: "grafik" },
+    { title: "Dars soatlari taqsimoti", icon: "fa-table-cells", color: "purple", link: "/taqsimot.html" },
+    { title: "Yangi baholash tizimi", icon: "fa-star", color: "teal", link: "yangi-baholash" },
+    { title: "OTMga kirish tahlili", icon: "fa-graduation-cap", color: "red", link: "otm" }
+  ];
+  const heroList = [...arr(H.heroCards).filter((c) => c && c.title), ...own.filter((o) => !arr(H.heroCards).some((c) => c && href(c.link) === href(o.link)))];
+  $("#heroCards").innerHTML = heroList.map((c, i) => `
     <a class="hcard c-${COLORS.includes(c.color) ? c.color : COLORS[i % COLORS.length]}" ${linkAttrs(c.link)}>
       ${c.badge ? `<em class="pill">${esc(c.badge)}</em>` : ""}<span class="hc-ic"><i class="fa-solid ${icon(c.icon || "fa-folder-open")}"></i></span>${esc(c.title)}</a>`).join("");
-  show($("#heroCards"), arr(H.heroCards).length);
+  show($("#heroCards"), heroList.length);
 
   // Banner
   const B = H.banner || {};
@@ -286,7 +296,8 @@ async function hdBanner() {
   if (!window.Hududiy) return;
   try {
     const x = await window.Hududiy.summary(hdDistrict());
-    $("#hdBannerSub").textContent = (x.fresh ? `Yangi (${x.last}): ${x.grades.join(", ")}-sinf · ${x.fresh} ta fan natijasi · ` : "") + `${x.tumans} ta tuman kesimida · jami ${x.blocks} ta fan/sinf · ${x.total} nafar o'quvchi` + (x.me ? ` · ${hdDistrict()}: ${x.me} nafar` : "");
+    const sub = $("#hdBannerSub"); if (!sub) return;
+    sub.textContent = (x.fresh ? `Yangi (${x.last}): ${x.grades.join(", ")}-sinf · ${x.fresh} ta fan natijasi · ` : "") + `${x.tumans} ta tuman kesimida · jami ${x.blocks} ta fan/sinf · ${x.total} nafar o'quvchi` + (x.me ? ` · ${hdDistrict()}: ${x.me} nafar` : "");
   } catch { /* banner oddiy matn bilan qoladi */ }
 }
 
