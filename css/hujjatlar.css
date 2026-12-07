@@ -29,3 +29,6 @@
 .hj-btn.pri:hover { filter: brightness(1.08); color: #fff; }
 .hj-none { padding: 28px; text-align: center; color: var(--muted); grid-column: 1 / -1; }
 @media (max-width: 520px) { .hj-grid { grid-template-columns: 1fr; } }
+.hd-banner.hj-banner { background: linear-gradient(110deg, #0f766e, #0d9488 55%, #14b8a6); }
+.hd-banner.hj-banner .hb-new { color: #0f766e; }
+.hd-banner.hj-banner .hb-go { color: #115e59; }
