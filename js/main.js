@@ -46,7 +46,6 @@ const PAGES = [
   { id: "olimpiada", title: "Olimpiada natijalari", icon: "fa-square-poll-vertical" },
   { id: "grafik", title: "Olimpiada grafigi", icon: "fa-calendar-days" },
   { id: "otm-ballari", title: "OTMga kirish ballari 2026", icon: "fa-building-columns" },
-  { id: "otm", title: "OTMga kirish tahlili", icon: "fa-graduation-cap" },
   { id: "baholash", title: "Onlayn ChSB grafigi", icon: "fa-laptop-code" },
   { id: "chorak-tahlil", title: "Chorak tahlili", icon: "fa-chart-pie" },
   { id: "akkreditatsiya", title: "Akkreditatsiya", icon: "fa-file-signature" },
@@ -65,6 +64,7 @@ function parseHash() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
   const [view, arg] = h.split("/");
   if (!view) return { view: "home" };
+  if (view === "otm") return { view: "otm-ballari" };
   if (view === "news" && arg) return { view: "news", arg };
   return VIEW_IDS.has(view) ? { view } : { view: "home" };
 }
@@ -169,7 +169,7 @@ function renderChrome(D) {
   const cols = {};
   arr(H.footerLinks).filter((l) => l && l.title).forEach((l) => { (cols[l.column || "Ma'lumot"] ||= []).push(l); });
   if (!Object.keys(cols).length) {
-    cols["Ma'lumot"] = [{ title: "Bosh sahifa", link: "#/" }, { title: "Men haqimda", link: "haqida" }, { title: "G'oliblar va ustozlar", link: "goliblar" }, { title: "Chorak tahlili", link: "chorak-tahlil" }, { title: "OTMga kirish tahlili", link: "otm" }];
+    cols["Ma'lumot"] = [{ title: "Bosh sahifa", link: "#/" }, { title: "Men haqimda", link: "haqida" }, { title: "G'oliblar va ustozlar", link: "goliblar" }, { title: "Chorak tahlili", link: "chorak-tahlil" }, { title: "OTMga kirish ballari 2026", link: "otm-ballari" }];
     cols["Foydalanuvchilar uchun"] = [...EXTRA_PAGES.map((p) => ({ title: p.title, link: p.href })), { title: "Olimpiada grafigi", link: "grafik" }, { title: "Akkreditatsiya", link: "akkreditatsiya" }];
   }
   const contact = [
@@ -204,8 +204,7 @@ function renderHome(D) {
     { title: "G'oliblar va ustozlar", icon: "fa-trophy", color: "orange", link: "goliblar" },
     { title: "Olimpiada grafigi", icon: "fa-calendar-days", color: "sky", link: "grafik" },
     { title: "Dars soatlari taqsimoti", icon: "fa-table-cells", color: "purple", link: "/taqsimot.html" },
-    { title: "Yangi baholash tizimi", icon: "fa-star", color: "teal", link: "yangi-baholash" },
-    { title: "OTMga kirish tahlili", icon: "fa-graduation-cap", color: "red", link: "otm" }
+    { title: "Yangi baholash tizimi", icon: "fa-star", color: "teal", link: "yangi-baholash" }
   ];
   const heroList = [...arr(H.heroCards).filter((c) => c && c.title), ...own.filter((o) => !arr(H.heroCards).some((c) => c && href(c.link) === href(o.link)))];
   $("#heroCards").innerHTML = heroList.map((c, i) => `
@@ -526,7 +525,6 @@ function render(D) {
   renderWinners(arr(D.winners));
   renderResults(S.resultsUrl);
   renderSchedule(D.schedule || {});
-  renderUniversity(D.university || {});
   renderChsb(D.chsb || {});
   renderQuarter(D.quarter || {});
   renderAccreditation(D.accreditation || {});
@@ -684,37 +682,6 @@ function renderSchedule(SC) {
     clearInterval(timer);
     if (!document.hidden) { tick(); timer = setInterval(tick, 1000); }
   });
-}
-
-/* ---------- OTM ---------- */
-function renderUniversity(U) {
-  $("#otmCards").innerHTML = arr(U.cards).map((c) => `
-    <div class="card reveal"><div class="ic"><i class="fa-solid ${icon(c.icon)}"></i></div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>`).join("");
-  const adm = arr(U.admissions), types = arr(U.types);
-  $(".charts").classList.toggle("hidden", !adm.length && !types.length);
-  if (!adm.length && !types.length) return;
-  // Diagrammalar faqat ekranga yaqinlashganda chiziladi (sahifa tez ochiladi)
-  const io = new IntersectionObserver((ents, obs) => {
-    if (!ents.some((e) => e.isIntersecting)) return;
-    obs.disconnect();
-    if (!window.Chart) return;
-    Chart.defaults.font.family = "Montserrat, sans-serif";
-    Chart.defaults.color = "#64748b";
-    new Chart($("#chartAdmit"), {
-      type: "bar",
-      data: { labels: adm.map((a) => a.year), datasets: [
-        { label: "Grant", data: adm.map((a) => num(a.grant)), backgroundColor: "#0f2a5c", borderRadius: 8 },
-        { label: "Shartnoma", data: adm.map((a) => num(a.contract)), backgroundColor: "#0ea5e9", borderRadius: 8 }
-      ] },
-      options: { responsive: true, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true, grid: { color: "#e2e8f0" } }, x: { grid: { display: false } } } }
-    });
-    new Chart($("#chartTypes"), {
-      type: "doughnut",
-      data: { labels: types.map((t) => t.label), datasets: [{ data: types.map((t) => num(t.value)), backgroundColor: ["#0f2a5c", "#f59e0b", "#0ea5e9", "#16a34a", "#dc2626", "#7c3aed"], borderWidth: 0 }] },
-      options: { responsive: true, cutout: "62%", plugins: { legend: { position: "bottom" } } }
-    });
-  }, { rootMargin: "200px" });
-  io.observe($("#otm"));
 }
 
 /* ---------- ChSB ---------- */

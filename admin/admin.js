@@ -114,11 +114,6 @@ const SECTIONS = [
       F.date("date", "Sana"), F.text("subject", "Fan"), F.num("grade", "Sinf"), F.num("shift", "Smena"),
       F.time("start", "Boshlanish"), F.time("end", "Tugash"), F.text("questions", "Savollar / ball")] }
   ] },
-  { id: "university", group: "Bo'limlar", title: "OTM tahlili", icon: "fa-graduation-cap", blocks: [
-    { type: "list", path: "university.cards", title: "Kartalar", fields: [F.text("icon", "Ikon", { hint: ICON_HINT }), F.text("title", "Sarlavha"), F.area("text", "Matn")] },
-    { type: "list", path: "university.admissions", title: "Grant va shartnoma (diagramma)", fields: [F.text("year", "Yil"), F.num("grant", "Grant"), F.num("contract", "Shartnoma")] },
-    { type: "list", path: "university.types", title: "OTM turlari (%)", fields: [F.text("label", "Turi"), F.num("value", "Foiz")] }
-  ] },
   { id: "chsb", group: "Bo'limlar", title: "Onlayn ChSB", icon: "fa-laptop-code", blocks: [
     { type: "object", path: "chsb", title: "Kirish matni", fields: [F.area("intro", "Matn", { wide: true })] },
     { type: "list", path: "chsb.stats", title: "Raqamlar", fields: [F.text("value", "Qiymat"), F.text("label", "Izoh")] },
