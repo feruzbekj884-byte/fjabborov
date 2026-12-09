@@ -45,6 +45,7 @@ const PAGES = [
   { id: "goliblar", title: "G'oliblar va ustozlar", icon: "fa-trophy" },
   { id: "olimpiada", title: "Olimpiada natijalari", icon: "fa-square-poll-vertical" },
   { id: "grafik", title: "Olimpiada grafigi", icon: "fa-calendar-days" },
+  { id: "otm-ballari", title: "OTMga kirish ballari 2026", icon: "fa-building-columns" },
   { id: "otm", title: "OTMga kirish tahlili", icon: "fa-graduation-cap" },
   { id: "baholash", title: "Onlayn ChSB grafigi", icon: "fa-laptop-code" },
   { id: "chorak-tahlil", title: "Chorak tahlili", icon: "fa-chart-pie" },
@@ -72,6 +73,7 @@ function route() {
   $$(".view").forEach((v) => { v.hidden = v.dataset.view !== view; });
   $$("#sideNav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#/" + (view === "home" ? "" : view)));
   if (view === "news") renderArticle(arg);
+  if (view === "otm-ballari" && window.OtmBallari) window.OtmBallari.mount($("#otmBallariApp"));
   if (view === "hujjatlar" && window.Hujjatlar) window.Hujjatlar.mount($("#hujjatlarApp"));
   if (view === "hududiy" && window.Hududiy) window.Hududiy.mount($("#hududiyApp"), { district: hdDistrict() });
   const page = PAGES.find((p) => p.id === view);
@@ -198,6 +200,7 @@ function renderHome(D) {
   const own = [
     { title: "Hududiy bosqich natijalari", icon: "fa-medal", color: "amber", badge: "Yangi", link: "hududiy" },
     { title: "Ta'limga oid rasmiy hujjatlar", icon: "fa-file-contract", color: "blue", badge: "105 ta", link: "hujjatlar" },
+    { title: "OTMga kirish ballari 2026", icon: "fa-building-columns", color: "green", badge: "Yangi", link: "otm-ballari" },
     { title: "G'oliblar va ustozlar", icon: "fa-trophy", color: "orange", link: "goliblar" },
     { title: "Olimpiada grafigi", icon: "fa-calendar-days", color: "sky", link: "grafik" },
     { title: "Dars soatlari taqsimoti", icon: "fa-table-cells", color: "purple", link: "/taqsimot.html" },
