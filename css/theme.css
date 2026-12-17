@@ -7,10 +7,7 @@
 
 /* Hero */
 .hero {
-  background:
-    radial-gradient(1200px 500px at 85% -10%, #2b5fd9 0%, transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, #0e7fb8 0%, transparent 55%),
-    #0b1e3f;
+  background: linear-gradient(65.97deg, #0068E0 33.59%, #00DC82 122.33%);
 }
 .hero h1 { color: #fff; }
 .hero .grad { background: none; -webkit-text-fill-color: #fbbf24; color: #fbbf24; }

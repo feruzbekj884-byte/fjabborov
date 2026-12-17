@@ -1,8 +1,8 @@
 :root {
-  --primary: #0f2a5c;
-  --primary-hover: #0a2150;
-  --primary-soft: #e9eef6;
-  --bg: #f8fafc;
+  --primary: #0068E0;
+  --primary-hover: #0056BC;
+  --primary-soft: #E8F2FC;
+  --bg: #F4F7FA;
   --surface: #fff;
   --text: #1e293b;
   --dark: #111827;
@@ -14,7 +14,7 @@
   --green-badge: #168b46;
   --red: #dc2626;
   --amber: #f59e0b;
-  --navy-grad: radial-gradient(1200px 500px at 85% -10%, rgba(245,158,11,.28), transparent 60%), linear-gradient(135deg, #0a2150, #0f2a5c 55%, #12408c);
+  --navy-grad: linear-gradient(65.97deg, #0068E0 33.59%, #00DC82 122.33%);
   --hot-grad: linear-gradient(135deg, #f59e0b, #dc2626);
   --radius: 16px;
   --shadow: 0 12px 32px -18px rgba(15, 23, 42, .28);
@@ -462,7 +462,7 @@ html.a11y-2 body { zoom: 1.22; }
 }
 
 /* ===== Navy + oltin rang sxemasi ===== */
-.sidebar { background: linear-gradient(180deg, #0a2150, #0f2a5c 55%, #12408c); }
+.sidebar { background: var(--primary); }
 .btn-primary:hover { background: var(--primary-hover); }
 .page-sec .sec-inner { overflow: hidden; }
 .page-sec .sec-head { max-width: none; margin: -32px -32px 28px; padding: 34px 32px 38px; background: var(--navy-grad); color: #fff; }
