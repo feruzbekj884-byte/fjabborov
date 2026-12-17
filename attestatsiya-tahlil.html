@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedagoglar attestatsiyasi tahlili (2025–2026) | F. Jabborov</title>
+<meta name="description" content="Tuproqqalʼa tumani umumtaʼlim maktablari pedagoglari attestatsiyasining 2025 bahor, 2025 kuz, 2026 bahor va 2026 kuz davrlari boʻyicha tahlili: maktablar va fanlar kesimi, 86+ ball olganlar hamda amaldagi malaka toifalari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/theme.css">
+<style>
+:root { --ot-ok: #16a34a; --ot-bad: #dc2626; --ot-mid: #d97706; --ot-ink: #0f2547; }
+html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+.ot-prog { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 100; background: transparent; pointer-events: none; }
+.ot-prog i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #2563eb, #f59e0b); }
+.ot-pills { position: sticky; top: 64px; z-index: 40; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.ot-pills-in { max-width: 1180px; margin: 0 auto; display: flex; gap: 8px; padding: 10px 16px; overflow-x: auto; scrollbar-width: none; }
+.ot-pills-in::-webkit-scrollbar { display: none; }
+.ot-pills a { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--muted); background: #f1f5f9; border: 1px solid transparent; white-space: nowrap; }
+.ot-pills a:hover { color: var(--primary); }
+.ot-pills a.on { background: var(--ot-ink); color: #fff; }
+.ot-pills a.red.on { background: var(--ot-bad); }
+.ot-hero { position: relative; overflow: hidden; padding: 60px 0 96px; color: #fff; text-align: center;
+background: radial-gradient(1000px 420px at 85% -10%, #2b5fd9 0%, transparent 60%), radial-gradient(800px 420px at -10% 110%, #0e7fb8 0%, transparent 55%), #0b1e3f; }
+.ot-chip { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 30px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); font-weight: 700; font-size: .9rem; color: #fde68a; }
+.ot-hero h1 { font-size: clamp(1.9rem, 5.2vw, 3rem); font-weight: 800; line-height: 1.12; margin: 16px 0 12px; }
+.ot-hero h1 span { color: #fbbf24; }
+.ot-hero p { max-width: 720px; margin: 0 auto; color: #cbd5e1; }
+.ot-stamp { display: inline-flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; font-size: .88rem; color: #94a3b8; }
+.ot-wrap { max-width: 1180px; margin: -56px auto 0; padding: 0 16px 70px; position: relative; }
+.ot-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 14px; }
+.ot-kpi { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.ot-kpi::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--c, var(--primary)); }
+.ot-kpi small { display: flex; gap: 7px; align-items: center; color: var(--muted); font-weight: 600; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+.ot-kpi b { display: block; font-size: 2rem; line-height: 1.15; font-weight: 800; color: var(--ot-ink); margin: 4px 0 2px; }
+.ot-kpi em { font-style: normal; font-size: .85rem; font-weight: 700; }
+.up { color: var(--ot-ok); } .dn { color: var(--ot-bad); } .eq { color: var(--muted); }
+.ot-blk { margin-top: 44px; }
+.ot-sh { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+.ot-bd { width: 50px; height: 50px; border-radius: 14px; flex: none; display: grid; place-items: center; color: #fff; font-size: 21px; background: linear-gradient(135deg, #1d4ed8, #0ea5e9); box-shadow: 0 10px 22px -8px rgba(29,78,216,.55); }
+.ot-sh h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); color: var(--ot-ink); line-height: 1.2; }
+.ot-sh p { color: var(--muted); font-size: .95rem; margin-top: 3px; }
+.ot-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ot-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; min-width: 0; }
+.ot-ct { display: flex; gap: 9px; align-items: center; font-size: 1.05rem; color: var(--ot-ink); }
+.ot-cs { color: var(--muted); font-size: .86rem; margin: 3px 0 14px; }
+.ot-row { display: grid; grid-template-columns: minmax(96px, 190px) 1fr auto; gap: 10px; align-items: center; padding: 6px 0; font-size: .92rem; }
+.ot-row > b { color: var(--ot-ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ot-row.click { cursor: pointer; border-radius: 10px; padding: 6px 8px; margin: 0 -8px; }
+.ot-row.click:hover, .ot-row.sel { background: #eff6ff; }
+.ot-track { position: relative; height: 16px; background: #eef2f7; border-radius: 99px; }
+.ot-fill { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--c, var(--primary)); min-width: 3px; }
+.ot-ghost { position: absolute; top: -3px; bottom: -3px; width: 3px; background: #475569; border-radius: 2px; opacity: .8; }
+.ot-avgline { position: absolute; top: -4px; bottom: -4px; border-left: 2px dashed var(--ot-ink); opacity: .55; }
+.ot-val { font-weight: 800; color: var(--ot-ink); white-space: nowrap; text-align: right; min-width: 92px; }
+.ot-val small { font-weight: 700; margin-left: 6px; }
+.ot-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: .82rem; color: var(--muted); font-weight: 600; }
+.ot-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.ot-cls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.ot-cc { border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; background: #fbfdff; }
+.ot-cc h4 { color: var(--ot-ink); font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; }
+.ot-cc .big { font-size: 2rem; font-weight: 800; color: var(--primary-dark); line-height: 1.1; margin: 8px 0 2px; }
+.ot-cc dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: .88rem; color: var(--muted); margin-top: 8px; }
+.ot-cc dd { color: var(--ot-ink); font-weight: 700; text-align: right; }
+.ot-alert { background: linear-gradient(135deg, #fef2f2, #fff7ed); border: 1.5px solid #fecaca; border-radius: var(--radius); padding: 22px; }
+.ot-alert h3 { color: #991b1b; font-size: 1.1rem; }
+.ot-alert p { color: #7f1d1d; font-size: .92rem; margin-top: 4px; }
+.ot-abig { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
+.ot-abig div { background: #fff; border-radius: 12px; padding: 12px 14px; border: 1px solid #fee2e2; }
+.ot-abig b { display: block; font-size: 1.7rem; font-weight: 800; color: var(--ot-bad); line-height: 1.1; }
+.ot-abig span { font-size: .82rem; color: #7f1d1d; font-weight: 600; }
+.ot-tool { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.ot-in { flex: 1 1 220px; display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 12px; }
+.ot-in input, .ot-sel { border: 0; background: transparent; outline: none; min-height: 46px; font: inherit; font-size: 16px; color: var(--dark); width: 100%; }
+.ot-sel { flex: 0 1 240px; background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 12px; width: auto; }
+.ot-tw { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+table.ot-t { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 640px; }
+.ot-t th { background: #f1f5f9; color: var(--ot-ink); text-align: right; padding: 10px 12px; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+.ot-t th:first-child, .ot-t td:first-child, .ot-t th.l, .ot-t td.l { text-align: left; }
+.ot-t td { padding: 10px 12px; border-top: 1px solid #eef2f7; text-align: right; white-space: nowrap; }
+.ot-t td.l { white-space: normal; font-weight: 600; color: var(--ot-ink); }
+.ot-t tbody tr.m { cursor: pointer; }
+.ot-t tbody tr.m:hover { background: #f8fbff; }
+.ot-t tr.det > td { background: #f8fafc; white-space: normal; text-align: left; padding: 14px 16px; }
+.ot-t tr.det .ot-t td { white-space: nowrap; } .ot-t tr.det .ot-t td.l { white-space: normal; }
+.ot-small { opacity: .6; }
+.ot-rk { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0; color: var(--ot-ink); font-weight: 800; font-size: .8rem; }
+.ot-rk.g1 { background: #fde68a; } .ot-rk.g2 { background: #e2e8f0; } .ot-rk.g3 { background: #fed7aa; }
+.ot-pill { display: inline-block; padding: 2px 10px; border-radius: 99px; font-weight: 800; font-size: .82rem; }
+.ot-pill.hi { background: #dcfce7; color: #166534; } .ot-pill.md { background: #fef3c7; color: #92400e; } .ot-pill.lo { background: #fee2e2; color: #991b1b; }
+.ot-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.ot-mini div { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: .85rem; color: var(--muted); }
+.ot-mini b { display: block; color: var(--ot-ink); font-size: 1.05rem; }
+.ot-map { overflow: auto; border: 1px solid var(--border); border-radius: 14px; max-height: 78vh; }
+.ot-map table { border-collapse: separate; border-spacing: 0; font-size: .82rem; }
+.ot-map th { position: sticky; top: 0; z-index: 2; background: #0f2547; color: #fff; padding: 8px 6px; font-weight: 700; min-width: 74px; text-align: center; vertical-align: bottom; }
+.ot-map th:first-child { left: 0; z-index: 3; text-align: left; min-width: 180px; padding-left: 12px; }
+.ot-map td { padding: 7px 4px; text-align: center; font-weight: 700; border: 1px solid #fff; color: #0f172a; }
+.ot-map td:first-child { position: sticky; left: 0; z-index: 1; background: #f1f5f9; text-align: left; padding-left: 12px; font-weight: 700; color: var(--ot-ink); white-space: nowrap; border-color: #e2e8f0; }
+.ot-map td.few { opacity: .55; } .ot-map td.na { background: #f8fafc; color: #cbd5e1; font-weight: 400; }
+.ot-scale { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: .82rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+.ot-scale i { flex: 0 0 180px; height: 10px; border-radius: 99px; background: linear-gradient(90deg, hsl(0,78%,66%), hsl(55,85%,62%), hsl(130,60%,52%)); }
+.ot-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ot-c { padding: 6px 12px; border-radius: 99px; background: #fee2e2; color: #991b1b; font-weight: 700; font-size: .84rem; }
+.ot-c.ok { background: #dcfce7; color: #166534; }
+.ot-note { margin-top: 12px; color: var(--muted); font-size: .85rem; }
+.ot-concl { display: grid; gap: 12px; }
+.ot-concl li { list-style: none; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+.ot-concl li > i { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: var(--c, var(--primary)); }
+.ot-concl b { color: var(--ot-ink); display: block; margin-bottom: 2px; }
+.ot-concl span { color: var(--text); font-size: .93rem; }
+.ot-back { display: inline-flex; gap: 8px; align-items: center; color: #fff; opacity: .85; font-weight: 600; font-size: .9rem; margin-bottom: 18px; }
+.ot-top { position: fixed; right: 16px; bottom: 16px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ot-ink); color: #fff; box-shadow: var(--shadow); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
+.ot-top.show { opacity: 1; pointer-events: auto; }
+@media (max-width: 860px) {
+.ot-grid2 { grid-template-columns: 1fr; }
+.ot-row { grid-template-columns: minmax(84px, 130px) 1fr auto; font-size: .86rem; }
+.ot-card { padding: 16px; }
+.ot-val { min-width: 74px; }
+}
+@media print { .nav, .ot-pills, .ot-top, .ot-prog { display: none !important; } .ot-wrap { margin-top: 0; } .ot-card, .ot-kpi { box-shadow: none; break-inside: avoid; } }
+.at-pg { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 16px; }
+.at-pc { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.at-pc.latest { border-color: #f59e0b; box-shadow: 0 14px 30px -16px rgba(245,158,11,.6); }
+.at-ph { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.at-ph h3 { color: var(--ot-ink); font-size: 1.15rem; }
+.at-ph small { color: var(--muted); font-size: .8rem; display: block; margin-top: 2px; }
+.at-bg { flex: none; font-size: .72rem; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #eef2ff; color: #3730a3; }
+.latest .at-bg { background: #fef3c7; color: #92400e; }
+.at-ps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+.at-ps div { background: #f8fafc; border-radius: 10px; padding: 8px 10px; }
+.at-ps span { display: block; font-size: .74rem; color: var(--muted); font-weight: 600; }
+.at-ps b { font-size: 1.25rem; color: var(--ot-ink); }
+.at-br { display: grid; grid-template-columns: 78px 1fr 34px; gap: 8px; align-items: center; font-size: .82rem; padding: 3px 0; color: var(--muted); font-weight: 600; }
+.at-br b { color: var(--ot-ink); text-align: right; }
+.at-xg { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 4px; }
+.at-xc { border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; background: #fbfdff; }
+.at-xc .t { display: flex; justify-content: space-between; align-items: center; }
+.at-xc .ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: #fff; }
+.at-xc h4 { color: var(--ot-ink); margin-top: 10px; font-size: .95rem; }
+.at-xc .v { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); margin: 2px 0; }
+.at-xc p { color: var(--muted); font-size: .86rem; }
+.at-stack { display: flex; height: 16px; border-radius: 99px; overflow: hidden; background: #eef2f7; min-width: 150px; }
+.at-stack i { display: block; height: 100%; }
+.at-det { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.at-det .bx { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: .86rem; color: var(--muted); }
+.at-det .bx h5 { color: var(--ot-ink); font-size: .92rem; margin-bottom: 6px; }
+.at-det .bx div { display: flex; justify-content: space-between; padding: 2px 0; }
+.at-det .bx b { color: var(--ot-ink); }
+.at-names { margin-top: 12px; font-size: .86rem; color: var(--ot-ink); }
+.at-names span { display: inline-block; margin: 3px 6px 3px 0; padding: 3px 10px; background: #dcfce7; color: #166534; border-radius: 99px; font-weight: 600; }
+.at-sw { display: flex; gap: 14px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); font-weight: 600; margin-top: 10px; }
+.at-sw i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+.at-fl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.at-fl button { border: 1.5px solid var(--border); background: #f8fafc; color: var(--muted); font: inherit; font-weight: 700; font-size: .85rem; padding: 7px 14px; border-radius: 99px; cursor: pointer; }
+.at-fl button.on { background: var(--ot-ink); color: #fff; border-color: var(--ot-ink); }
+</style>
+</head>
+<body>
+<div class="ot-prog" aria-hidden="true"><i id="otProg"></i></div>
+<header class="nav" id="nav">
+<div class="container nav-inner">
+<a href="/" class="brand">
+<span class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></span>
+<span><strong>F. Jabborov</strong><small>Taʼlim portali</small></span>
+</a>
+<button class="burger" id="burger" aria-label="Menyu"><i class="fa-solid fa-bars"></i></button>
+<nav class="menu" id="menu">
+<a href="/"><i class="fa-solid fa-arrow-left"></i> Bosh sahifa</a>
+<a href="/olimpiada-tahlil.html">Olimpiada tahlili</a>
+<a href="/attestatsiya-tahlil.html" style="color:var(--primary)">Attestatsiya tahlili</a>
+</nav>
+</div>
+</header>
+<nav class="ot-pills" aria-label="Boʻlimlar"><div class="ot-pills-in" id="pills">
+<a href="#umumiy" class="on"><i class="fa-solid fa-gauge-high"></i> Umumiy</a>
+<a href="#davrlar"><i class="fa-solid fa-chart-line"></i> Davrlar</a>
+<a href="#maktablar"><i class="fa-solid fa-school"></i> Maktablar</a>
+<a href="#fanlar"><i class="fa-solid fa-book-open"></i> Fanlar</a>
+<a href="#ustama"><i class="fa-solid fa-trophy"></i> 86+ ball</a>
+<a href="#toifa"><i class="fa-solid fa-medal"></i> Amaldagi toifa</a>
+<a href="#xulosa"><i class="fa-solid fa-lightbulb"></i> Xulosa</a>
+</div></nav>
+<section class="ot-hero">
+<div class="container">
+<a class="ot-back" href="/"><i class="fa-solid fa-arrow-left"></i> Bosh sahifaga qaytish</a><br>
+<span class="ot-chip"><i class="fa-solid fa-certificate"></i> 2025–2026-yillar · Pedagoglar attestatsiyasi</span>
+<h1>Pedagoglar attestatsiyasi <span>tahlili</span></h1>
+<p>Tuproqqalʼa tumani umumtaʼlim maktablari pedagoglarining attestatsiya davrlari (2025 bahor, 2025 kuz, 2026 bahor, 2026 kuz), maktablar va fanlar kesimidagi natijalar, 86+ ball olganlar hamda amaldagi malaka toifa tarkibi.</p>
+<div class="ot-stamp"><span><i class="fa-solid fa-clock"></i> Holat: <b id="asof"></b></span> · <span>Manba: ERP tizimi, malaka toifasi svodi</span> · <span>Davr — toifa berilgan sanasi boʻyicha</span></div>
+</div>
+</section>
+<div class="ot-wrap">
+<div class="ot-kpis" id="kpis"></div>
+
+<section class="ot-blk" id="umumiy">
+<div class="ot-sh"><div class="ot-bd"><i class="fa-solid fa-gauge-high"></i></div><div><h2>Umumiy dinamika</h2><p>Tuman boʻyicha oʻrtacha ball va yuqori natijalar: davrdan davrga oʻzgarish.</p></div></div>
+<div class="ot-grid2">
+<div class="ot-card">
+<h3 class="ot-ct"><i class="fa-solid fa-chart-column" style="color:var(--primary)"></i> Oʻrtacha ball</h3>
+<div class="ot-cs">Ball kiritilgan ishtirokchilar boʻyicha (100 balldan)</div>
+<div id="avgBars"></div>
+</div>
+<div class="ot-card">
+<h3 class="ot-ct"><i class="fa-solid fa-trophy" style="color:#16a34a"></i> 86+ ball olganlar</h3>
+<div class="ot-cs">Ustama olish huquqiga ega boʻlgan pedagoglar soni</div>
+<div id="c86Bars"></div>
+</div>
+</div>
+</section>
+
+<section class="ot-blk" id="davrlar">
+<div class="ot-sh"><div class="ot-bd" style="background:linear-gradient(135deg,#0891b2,#2563eb)"><i class="fa-solid fa-chart-line"></i></div><div><h2>Davrlar boʻyicha natijalar</h2><p>Har bir davr uchun ishtirokchilar, oʻrtacha ball va ball oraliqlari.</p></div></div>
+<div class="at-pg" id="pcards"></div>
+<div class="ot-card" style="margin-top:18px">
+<h3 class="ot-ct"><i class="fa-solid fa-table-columns" style="color:var(--primary)"></i> 4 ta davr boʻyicha qiyosiy jadval</h3>
+<div class="ot-cs">Bir pedagog bir davrda bir marta sanaladi (eng yuqori toifa va eng yuqori ball olinadi).</div>
+<div class="ot-tw"><table class="ot-t" id="cmpT"></table></div>
+<p class="ot-note">2026 Kuz davri hali yakunlanmagan: jadvalda 16.12.2026 holatidagi berilgan toifalar hisobga olingan.</p>
+</div>
+</section>
+
+<section class="ot-blk" id="maktablar">
+<div class="ot-sh"><div class="ot-bd" style="background:linear-gradient(135deg,#7c3aed,#2563eb)"><i class="fa-solid fa-school"></i></div><div><h2>Maktablar kesimida</h2><p>Maktab qatorini bosing: davrlar, amaldagi toifa tarkibi va 86+ ball olganlar batafsil chiqadi.</p></div></div>
+<div class="ot-card">
+<div class="ot-tool">
+<label class="ot-in"><i class="fa-solid fa-magnifying-glass" style="color:var(--muted)"></i><input id="qSc" placeholder="Maktabni qidirish (masalan: 12, PRIME)..."></label>
+<select class="ot-sel" id="sSc">
+<option value="avg4">2026 Kuz oʻrtacha balli boʻyicha</option>
+<option value="c86">86+ ball soni boʻyicha</option>
+<option value="oliy">Amaldagi Oliy toifa soni boʻyicha</option>
+<option value="share">Toifali pedagoglar ulushi boʻyicha</option>
+<option value="num">Maktab raqami boʻyicha</option>
+</select>
+</div>
+<div class="ot-tw"><table class="ot-t" style="min-width:860px">
+<thead><tr><th>№</th><th class="l">Maktab</th><th>2025 Bahor<br><small>soni / ball</small></th><th>2025 Kuz<br><small>soni / ball</small></th><th>2026 Bahor<br><small>soni / ball</small></th><th>2026 Kuz<br><small>soni / ball</small></th><th>86+ ball<br><small>(4 davr)</small></th><th>Amaldagi toifa<br><small>Oliy / 1-toifa</small></th></tr></thead>
+<tbody id="tbSc"></tbody></table></div>
+</div>
+</section>
+
+<section class="ot-blk" id="fanlar">
+<div class="ot-sh"><div class="ot-bd" style="background:linear-gradient(135deg,#ea580c,#d97706)"><i class="fa-solid fa-book-open"></i></div><div><h2>Fanlar kesimida</h2><p>Kamida 5 ta ishtirokchi boʻlgan fanlar (toifa berilgan fan boʻyicha).</p></div></div>
+<div class="ot-card">
+<div class="ot-tool">
+<label class="ot-in"><i class="fa-solid fa-magnifying-glass" style="color:var(--muted)"></i><input id="qFn" placeholder="Fanni qidirish..."></label>
+<select class="ot-sel" id="sFn">
+<option value="avg4">2026 Kuz oʻrtacha balli boʻyicha</option>
+<option value="tot">Ishtirokchilar soni boʻyicha</option>
+<option value="c86">86+ ball soni boʻyicha</option>
+</select>
+</div>
+<div class="ot-tw"><table class="ot-t" style="min-width:820px">
+<thead><tr><th>№</th><th class="l">Fan</th><th>2025 Bahor<br><small>soni / ball</small></th><th>2025 Kuz<br><small>soni / ball</small></th><th>2026 Bahor<br><small>soni / ball</small></th><th>2026 Kuz<br><small>soni / ball</small></th><th>86+ ball<br><small>(4 davr)</small></th><th>Jami</th></tr></thead>
+<tbody id="tbFn"></tbody></table></div>
+</div>
+</section>
+
+<section class="ot-blk" id="ustama">
+<div class="ot-sh"><div class="ot-bd" style="background:linear-gradient(135deg,#16a34a,#0d9488)"><i class="fa-solid fa-trophy"></i></div><div><h2>86+ ball olgan pedagoglar</h2><p>Ustama olish huquqiga ega boʻlgan, 86 va undan yuqori ball toʻplaganlar roʻyxati.</p></div></div>
+<div class="ot-card">
+<div class="at-fl" id="fl"></div>
+<div class="ot-tool">
+<label class="ot-in"><i class="fa-solid fa-magnifying-glass" style="color:var(--muted)"></i><input id="qTop" placeholder="Ism, maktab yoki fan boʻyicha qidirish..."></label>
+</div>
+<div class="ot-tw"><table class="ot-t" style="min-width:720px">
+<thead><tr><th>№</th><th class="l">F.I.Sh</th><th class="l">Maktab</th><th class="l">Fan</th><th>Toifa</th><th>Davr</th><th>Ball</th></tr></thead>
+<tbody id="tbTop"></tbody></table></div>
+<p class="ot-note" id="topNote"></p>
+</div>
+</section>
+
+<section class="ot-blk" id="toifa">
+<div class="ot-sh"><div class="ot-bd" style="background:linear-gradient(135deg,#d97706,#f59e0b)"><i class="fa-solid fa-medal"></i></div><div><h2>Amaldagi toifa tarkibi</h2><p>Pedagoglarning hozirgi malaka toifasi: maktablar kesimida.</p></div></div>
+<div class="ot-grid2" style="margin-bottom:18px">
+<div class="ot-card"><h3 class="ot-ct"><i class="fa-solid fa-chart-pie" style="color:#d97706"></i> Tuman boʻyicha</h3><div class="ot-cs" id="curSub"></div><div id="curBars"></div></div>
+<div class="ot-card"><h3 class="ot-ct"><i class="fa-solid fa-hourglass-end" style="color:var(--ot-bad)"></i> Toifa muddati</h3><div class="ot-cs">Toifasi bor pedagoglarning hujjat holati</div><div id="curState"></div></div>
+</div>
+<div class="ot-card">
+<h3 class="ot-ct"><i class="fa-solid fa-school" style="color:var(--primary)"></i> Maktablar boʻyicha toifa tarkibi</h3>
+<div class="ot-cs">Ulush — toifali pedagoglarning (Oliy, 1-, 2-toifa) umumiy pedagoglar soniga nisbati.</div>
+<div class="ot-tw"><table class="ot-t" style="min-width:760px">
+<thead><tr><th>№</th><th class="l">Maktab</th><th>Pedagoglar</th><th>Oliy</th><th>1-toifa</th><th>2-toifa</th><th>Toifasiz</th><th>Muddati oʻtgan</th><th class="l">Tarkib</th><th>Ulush</th></tr></thead>
+<tbody id="tbCur"></tbody></table></div>
+<div class="at-sw"><span><i style="background:#7c3aed"></i>Oliy</span><span><i style="background:#2563eb"></i>1-toifa</span><span><i style="background:#0891b2"></i>2-toifa</span><span><i style="background:#cbd5e1"></i>Toifasiz</span></div>
+</div>
+</section>
+
+<section class="ot-blk" id="xulosa">
+<div class="ot-sh"><div class="ot-bd" style="background:linear-gradient(135deg,#0f2547,#1d4ed8)"><i class="fa-solid fa-lightbulb"></i></div><div><h2>Asosiy xulosalar</h2><p>Ma’lumotlardan avtomatik hisoblangan xulosalar.</p></div></div>
+<ul class="ot-concl" id="concl" style="padding:0"></ul>
+<p class="ot-note"><b>Izoh.</b> Tahlil erp.maktab.uz tizimidagi „Xodimlar → Malaka toifasi“ boʻlimidan 16.12.2026 da olingan maʼlumotga asoslangan. Davrlar toifa berilgan sana boʻyicha ajratilgan: bahor — yanvar–iyul, kuz — avgust–dekabr. Ball kiritilmagan yozuvlar oʻrtacha ballga kirmaydi. Bir pedagog bir nechta maktabda ishlasa, har bir maktabda alohida sanaladi. Shaxsiy identifikatsiya raqamlari (JSHSHIR) sahifada keltirilmaydi.</p>
+</section>
+</div>
+<button class="ot-top" id="otTop" aria-label="Yuqoriga"><i class="fa-solid fa-arrow-up"></i></button>
+<script>
+const DATA = {"periods":[{"id":"2025b","label":"2025 Bahor","sub":"2025-yil yanvar–iyul","n":113,"nb":111,"avg":73.01,"c86":11,"oliy":26,"b1":42,"b2":45,"bins":[11,22,41,36,1]},{"id":"2025k","label":"2025 Kuz","sub":"2025-yil avgust–dekabr","n":117,"nb":112,"avg":70.56,"c86":8,"oliy":27,"b1":39,"b2":51,"bins":[8,22,38,39,5]},{"id":"2026b","label":"2026 Bahor","sub":"2026-yil yanvar–iyul","n":191,"nb":168,"avg":73.37,"c86":28,"oliy":60,"b1":71,"b2":60,"bins":[28,31,52,49,8]},{"id":"2026k","label":"2026 Kuz","sub":"2026-yil avgust–dekabr (16.12.2026 holati)","n":189,"nb":185,"avg":75.28,"c86":36,"oliy":52,"b1":60,"b2":77,"bins":[36,33,62,54,0]}],"schools":[{"n":"1-maktab","cur":{"ped":51,"teach":47,"mut":3,"b2":10,"amalda":47,"b1":21,"oliy":17,"muddati":1},"p":[{"n":6,"nb":6,"avg":68.0,"c86":0,"oliy":1,"b1":1,"b2":4,"bins":[0,1,1,4,0]},{"n":9,"nb":9,"avg":72.44,"c86":0,"oliy":2,"b1":2,"b2":5,"bins":[0,2,4,3,0]},{"n":19,"nb":15,"avg":74.6,"c86":4,"oliy":7,"b1":8,"b2":4,"bins":[4,3,3,4,1]},{"n":12,"nb":12,"avg":76.33,"c86":3,"oliy":2,"b1":6,"b2":4,"bins":[3,1,6,2,0]}],"c86":7},{"n":"2-maktab","cur":{"ped":115,"teach":108,"mut":29,"b1":31,"amalda":85,"b2":28,"oliy":27,"muddati":1},"p":[{"n":22,"nb":21,"avg":70.95,"c86":1,"oliy":3,"b1":5,"b2":14,"bins":[1,3,9,8,0]},{"n":16,"nb":16,"avg":69.12,"c86":1,"oliy":0,"b1":6,"b2":10,"bins":[1,1,5,9,0]},{"n":25,"nb":23,"avg":72.83,"c86":1,"oliy":5,"b1":13,"b2":7,"bins":[1,4,12,6,0]},{"n":30,"nb":29,"avg":75.66,"c86":7,"oliy":11,"b1":8,"b2":11,"bins":[7,5,9,8,0]}],"c86":10},{"n":"3-maktab","cur":{"ped":27,"teach":23,"mut":9,"oliy":8,"amalda":18,"b2":8,"b1":2},"p":[{"n":1,"nb":1,"avg":80.0,"c86":0,"oliy":1,"b1":0,"b2":0,"bins":[0,1,0,0,0]},{"n":1,"nb":1,"avg":72.0,"c86":0,"oliy":0,"b1":0,"b2":1,"bins":[0,0,1,0,0]},{"n":2,"nb":1,"avg":60.0,"c86":0,"oliy":0,"b1":1,"b2":1,"bins":[0,0,0,1,0]},{"n":4,"nb":4,"avg":73.5,"c86":0,"oliy":1,"b1":0,"b2":3,"bins":[0,2,0,2,0]}],"c86":0},{"n":"4-maktab","cur":{"ped":96,"teach":89,"b2":24,"amalda":65,"mut":31,"oliy":21,"b1":20},"p":[{"n":8,"nb":8,"avg":71.25,"c86":0,"oliy":1,"b1":3,"b2":4,"bins":[0,1,3,4,0]},{"n":8,"nb":7,"avg":68.86,"c86":1,"oliy":1,"b1":3,"b2":4,"bins":[1,1,2,2,1]},{"n":14,"nb":13,"avg":75.08,"c86":1,"oliy":6,"b1":5,"b2":3,"bins":[1,5,4,2,1]},{"n":14,"nb":13,"avg":78.15,"c86":5,"oliy":5,"b1":4,"b2":5,"bins":[5,2,3,3,0]}],"c86":7},{"n":"5-maktab","cur":{"ped":29,"teach":27,"mut":20,"b2":4,"amalda":9,"oliy":1,"b1":4},"p":[{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":1,"nb":1,"avg":12.0,"c86":0,"oliy":0,"b1":1,"b2":0,"bins":[0,0,0,0,1]},{"n":2,"nb":2,"avg":71.5,"c86":0,"oliy":1,"b1":0,"b2":1,"bins":[0,1,0,1,0]},{"n":1,"nb":1,"avg":62.0,"c86":0,"oliy":0,"b1":0,"b2":1,"bins":[0,0,0,1,0]}],"c86":0},{"n":"6-maktab","cur":{"ped":51,"teach":47,"b2":14,"amalda":32,"mut":17,"b1":11,"muddati":2,"oliy":9},"p":[{"n":6,"nb":6,"avg":72.33,"c86":1,"oliy":1,"b1":2,"b2":3,"bins":[1,1,1,3,0]},{"n":5,"nb":5,"avg":51.0,"c86":0,"oliy":2,"b1":1,"b2":2,"bins":[0,1,1,1,2]},{"n":10,"nb":10,"avg":68.6,"c86":1,"oliy":2,"b1":2,"b2":6,"bins":[1,1,1,7,0]},{"n":8,"nb":8,"avg":68.5,"c86":0,"oliy":1,"b1":3,"b2":4,"bins":[0,1,3,4,0]}],"c86":2},{"n":"7-maktab","cur":{"ped":37,"teach":33,"b2":19,"amalda":27,"mut":8,"b1":5,"muddati":2,"oliy":5},"p":[{"n":4,"nb":4,"avg":70.0,"c86":1,"oliy":1,"b1":1,"b2":2,"bins":[1,0,1,1,1]},{"n":1,"nb":1,"avg":94.0,"c86":1,"oliy":1,"b1":0,"b2":0,"bins":[1,0,0,0,0]},{"n":1,"nb":1,"avg":80.0,"c86":0,"oliy":1,"b1":0,"b2":0,"bins":[0,1,0,0,0]},{"n":4,"nb":4,"avg":70.0,"c86":0,"oliy":1,"b1":0,"b2":3,"bins":[0,1,1,2,0]}],"c86":2},{"n":"8-maktab","cur":{"ped":75,"teach":68,"mut":14,"oliy":21,"amalda":60,"b2":17,"b1":23,"muddati":1},"p":[{"n":7,"nb":7,"avg":77.14,"c86":1,"oliy":2,"b1":5,"b2":0,"bins":[1,1,5,0,0]},{"n":9,"nb":9,"avg":74.44,"c86":1,"oliy":4,"b1":3,"b2":2,"bins":[1,3,3,2,0]},{"n":15,"nb":12,"avg":78.92,"c86":5,"oliy":8,"b1":5,"b2":2,"bins":[5,1,5,1,0]},{"n":11,"nb":11,"avg":78.18,"c86":3,"oliy":4,"b1":5,"b2":2,"bins":[3,2,5,1,0]}],"c86":10},{"n":"9-maktab","cur":{"ped":57,"teach":54,"oliy":15,"amalda":41,"b2":17,"mut":13,"b1":12,"muddati":3},"p":[{"n":5,"nb":5,"avg":78.8,"c86":0,"oliy":3,"b1":2,"b2":0,"bins":[0,3,2,0,0]},{"n":3,"nb":3,"avg":78.33,"c86":0,"oliy":1,"b1":2,"b2":0,"bins":[0,1,2,0,0]},{"n":14,"nb":12,"avg":72.92,"c86":4,"oliy":5,"b1":5,"b2":4,"bins":[4,1,2,4,1]},{"n":5,"nb":5,"avg":83.6,"c86":3,"oliy":3,"b1":0,"b2":2,"bins":[3,1,0,1,0]}],"c86":7},{"n":"10-maktab","cur":{"ped":65,"teach":59,"b2":25,"amalda":49,"b1":17,"oliy":8,"mut":15,"muddati":1},"p":[{"n":1,"nb":1,"avg":70.0,"c86":0,"oliy":0,"b1":1,"b2":0,"bins":[0,0,1,0,0]},{"n":5,"nb":5,"avg":68.0,"c86":0,"oliy":1,"b1":1,"b2":3,"bins":[0,1,1,3,0]},{"n":8,"nb":6,"avg":72.67,"c86":1,"oliy":2,"b1":2,"b2":4,"bins":[1,1,1,3,0]},{"n":8,"nb":8,"avg":72.5,"c86":0,"oliy":1,"b1":2,"b2":5,"bins":[0,2,3,3,0]}],"c86":1},{"n":"11-maktab","cur":{"ped":69,"teach":65,"b2":17,"amalda":29,"mut":37,"oliy":7,"b1":8,"muddati":3},"p":[{"n":1,"nb":1,"avg":88.0,"c86":1,"oliy":1,"b1":0,"b2":0,"bins":[1,0,0,0,0]},{"n":2,"nb":2,"avg":71.5,"c86":0,"oliy":1,"b1":0,"b2":1,"bins":[0,1,0,1,0]},{"n":4,"nb":4,"avg":72.5,"c86":1,"oliy":2,"b1":0,"b2":2,"bins":[1,1,0,2,0]},{"n":7,"nb":7,"avg":70.86,"c86":1,"oliy":0,"b1":1,"b2":6,"bins":[1,0,3,3,0]}],"c86":3},{"n":"12-maktab","cur":{"ped":30,"teach":26,"mut":17,"b2":5,"amalda":12,"muddati":1,"oliy":4,"b1":4},"p":[{"n":3,"nb":3,"avg":71.33,"c86":0,"oliy":0,"b1":2,"b2":1,"bins":[0,0,2,1,0]},{"n":2,"nb":2,"avg":73.0,"c86":0,"oliy":1,"b1":0,"b2":1,"bins":[0,1,0,1,0]},{"n":1,"nb":1,"avg":62.0,"c86":0,"oliy":0,"b1":0,"b2":1,"bins":[0,0,0,1,0]},{"n":1,"nb":1,"avg":72.0,"c86":0,"oliy":0,"b1":1,"b2":0,"bins":[0,0,1,0,0]}],"c86":0},{"n":"13-maktab","cur":{"ped":24,"teach":22,"oliy":5,"amalda":16,"mut":8,"b1":7,"b2":4},"p":[{"n":1,"nb":1,"avg":72.0,"c86":0,"oliy":0,"b1":1,"b2":0,"bins":[0,0,1,0,0]},{"n":2,"nb":2,"avg":68.0,"c86":0,"oliy":0,"b1":1,"b2":1,"bins":[0,0,1,1,0]},{"n":2,"nb":2,"avg":75.5,"c86":0,"oliy":1,"b1":1,"b2":0,"bins":[0,1,1,0,0]},{"n":5,"nb":4,"avg":74.5,"c86":0,"oliy":0,"b1":4,"b2":1,"bins":[0,0,4,0,0]}],"c86":0},{"n":"14-maktab","cur":{"ped":29,"teach":25,"oliy":6,"amalda":18,"b2":9,"mut":10,"muddati":1,"b1":4},"p":[{"n":2,"nb":2,"avg":81.0,"c86":0,"oliy":1,"b1":0,"b2":1,"bins":[0,2,0,0,0]},{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":5,"nb":4,"avg":64.75,"c86":1,"oliy":2,"b1":0,"b2":3,"bins":[1,0,0,2,1]},{"n":3,"nb":3,"avg":78.0,"c86":0,"oliy":0,"b1":1,"b2":2,"bins":[0,1,2,0,0]}],"c86":1},{"n":"15-maktab","cur":{"ped":26,"teach":22,"mut":12,"b2":6,"amalda":13,"b1":4,"oliy":4,"muddati":1},"p":[{"n":2,"nb":2,"avg":90.0,"c86":1,"oliy":1,"b1":1,"b2":0,"bins":[1,1,0,0,0]},{"n":2,"nb":2,"avg":81.0,"c86":1,"oliy":1,"b1":1,"b2":0,"bins":[1,0,1,0,0]},{"n":4,"nb":2,"avg":70.0,"c86":0,"oliy":0,"b1":1,"b2":3,"bins":[0,0,1,1,0]},{"n":2,"nb":2,"avg":78.0,"c86":0,"oliy":1,"b1":1,"b2":0,"bins":[0,1,1,0,0]}],"c86":2},{"n":"16-maktab","cur":{"ped":40,"teach":36,"b1":3,"amalda":11,"mut":29,"b2":6,"oliy":2},"p":[{"n":1,"nb":1,"avg":80.0,"c86":0,"oliy":1,"b1":0,"b2":0,"bins":[0,1,0,0,0]},{"n":3,"nb":0,"avg":0,"c86":0,"oliy":1,"b1":2,"b2":0,"bins":[0,0,0,0,0]},{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":5,"nb":5,"avg":75.0,"c86":1,"oliy":0,"b1":1,"b2":4,"bins":[1,1,0,3,0]}],"c86":1},{"n":"17-maktab","cur":{"ped":52,"teach":47,"oliy":15,"amalda":36,"mut":13,"b2":15,"b1":9,"muddati":3},"p":[{"n":2,"nb":2,"avg":81.0,"c86":1,"oliy":1,"b1":1,"b2":0,"bins":[1,0,1,0,0]},{"n":6,"nb":6,"avg":75.33,"c86":0,"oliy":3,"b1":0,"b2":3,"bins":[0,4,0,2,0]},{"n":6,"nb":6,"avg":69.17,"c86":0,"oliy":1,"b1":3,"b2":2,"bins":[0,3,1,0,2]},{"n":13,"nb":12,"avg":74.5,"c86":3,"oliy":4,"b1":2,"b2":7,"bins":[3,2,1,6,0]}],"c86":4},{"n":"18-maktab","cur":{"ped":44,"teach":39,"b1":16,"amalda":33,"mut":10,"b2":14,"oliy":4,"muddati":1},"p":[{"n":4,"nb":4,"avg":77.0,"c86":1,"oliy":2,"b1":1,"b2":1,"bins":[1,2,0,1,0]},{"n":5,"nb":5,"avg":71.6,"c86":0,"oliy":1,"b1":1,"b2":3,"bins":[0,1,2,2,0]},{"n":6,"nb":5,"avg":66.4,"c86":0,"oliy":1,"b1":3,"b2":2,"bins":[0,0,3,2,0]},{"n":2,"nb":2,"avg":75.0,"c86":0,"oliy":0,"b1":2,"b2":0,"bins":[0,0,2,0,0]}],"c86":1},{"n":"19-maktab","cur":{"ped":80,"teach":77,"oliy":14,"amalda":55,"b2":23,"b1":19,"mut":24,"muddati":1},"p":[{"n":12,"nb":11,"avg":68.91,"c86":1,"oliy":2,"b1":4,"b2":6,"bins":[1,0,5,5,0]},{"n":9,"nb":8,"avg":69.5,"c86":0,"oliy":0,"b1":5,"b2":4,"bins":[0,1,3,4,0]},{"n":11,"nb":10,"avg":76.4,"c86":3,"oliy":4,"b1":4,"b2":3,"bins":[3,0,4,3,0]},{"n":14,"nb":14,"avg":71.86,"c86":0,"oliy":2,"b1":7,"b2":5,"bins":[0,3,6,5,0]}],"c86":4},{"n":"20-maktab","cur":{"ped":85,"teach":79,"oliy":19,"amalda":59,"b1":18,"mut":22,"b2":26,"muddati":4},"p":[{"n":11,"nb":11,"avg":70.0,"c86":0,"oliy":1,"b1":5,"b2":5,"bins":[0,1,5,5,0]},{"n":13,"nb":13,"avg":70.92,"c86":1,"oliy":1,"b1":5,"b2":7,"bins":[1,0,7,5,0]},{"n":19,"nb":19,"avg":74.42,"c86":0,"oliy":4,"b1":8,"b2":7,"bins":[0,6,8,5,0]},{"n":22,"nb":22,"avg":78.82,"c86":7,"oliy":10,"b1":7,"b2":5,"bins":[7,5,6,4,0]}],"c86":8},{"n":"21-maktab","cur":{"ped":83,"teach":77,"mut":25,"b2":23,"amalda":58,"oliy":15,"b1":20},"p":[{"n":8,"nb":8,"avg":73.75,"c86":1,"oliy":0,"b1":6,"b2":2,"bins":[1,1,4,2,0]},{"n":8,"nb":8,"avg":70.5,"c86":1,"oliy":2,"b1":4,"b2":2,"bins":[1,1,3,2,1]},{"n":9,"nb":6,"avg":64.33,"c86":0,"oliy":2,"b1":3,"b2":4,"bins":[0,2,0,2,2]},{"n":6,"nb":6,"avg":71.0,"c86":1,"oliy":1,"b1":2,"b2":3,"bins":[1,0,2,3,0]}],"c86":3},{"n":"Ixtisoslashtirilgan maktab","cur":{"ped":41,"teach":37,"oliy":26,"amalda":39,"b2":5,"mut":2,"b1":8},"p":[{"n":2,"nb":2,"avg":73.0,"c86":0,"oliy":0,"b1":1,"b2":1,"bins":[0,1,0,1,0]},{"n":5,"nb":5,"avg":80.8,"c86":1,"oliy":3,"b1":1,"b2":1,"bins":[1,2,2,0,0]},{"n":11,"nb":11,"avg":81.82,"c86":6,"oliy":6,"b1":4,"b2":1,"bins":[6,0,4,1,0]},{"n":9,"nb":9,"avg":78.44,"c86":2,"oliy":5,"b1":1,"b2":3,"bins":[2,3,2,2,0]}],"c86":9},{"n":"Kelajak markazi","cur":{"ped":7,"teach":0,"mut":7},"p":[{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]}],"c86":0},{"n":"PRIME xususiy maktabi","cur":{"ped":12,"teach":11,"oliy":5,"amalda":10,"b2":4,"mut":2,"b1":1},"p":[{"n":3,"nb":3,"avg":76.0,"c86":1,"oliy":2,"b1":0,"b2":1,"bins":[1,1,0,1,0]},{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":1,"nb":1,"avg":70.0,"c86":0,"oliy":0,"b1":1,"b2":0,"bins":[0,0,1,0,0]},{"n":2,"nb":2,"avg":69.0,"c86":0,"oliy":0,"b1":1,"b2":1,"bins":[0,0,1,1,0]}],"c86":1},{"n":"EBRU SCHOOL","cur":{"ped":25,"teach":23,"oliy":5,"amalda":8,"mut":15,"b1":3,"b2":2,"muddati":2},"p":[{"n":1,"nb":1,"avg":80.0,"c86":0,"oliy":1,"b1":0,"b2":0,"bins":[0,1,0,0,0]},{"n":2,"nb":2,"avg":71.0,"c86":0,"oliy":1,"b1":0,"b2":1,"bins":[0,1,0,1,0]},{"n":2,"nb":2,"avg":73.0,"c86":0,"oliy":0,"b1":2,"b2":0,"bins":[0,0,1,1,0]},{"n":1,"nb":1,"avg":74.0,"c86":0,"oliy":0,"b1":1,"b2":0,"bins":[0,0,1,0,0]}],"c86":0}],"fans":[{"f":"Boshlang'ich ta'lim","p":[{"n":36,"nb":36,"avg":72.39,"c86":0,"oliy":6,"b1":17,"b2":13,"bins":[0,8,16,12,0]},{"n":31,"nb":31,"avg":72.26,"c86":0,"oliy":5,"b1":13,"b2":13,"bins":[0,5,15,11,0]},{"n":31,"nb":27,"avg":70.22,"c86":0,"oliy":6,"b1":10,"b2":15,"bins":[0,6,9,10,2]},{"n":52,"nb":50,"avg":73.72,"c86":8,"oliy":10,"b1":20,"b2":22,"bins":[8,6,21,15,0]}],"tot":150,"c86":8},{"f":"Ingliz tili","p":[{"n":38,"nb":38,"avg":76.53,"c86":7,"oliy":11,"b1":20,"b2":7,"bins":[7,8,17,6,0]},{"n":18,"nb":17,"avg":75.65,"c86":2,"oliy":7,"b1":6,"b2":5,"bins":[2,5,7,3,0]},{"n":17,"nb":15,"avg":74.0,"c86":4,"oliy":6,"b1":8,"b2":3,"bins":[4,1,6,3,1]},{"n":22,"nb":22,"avg":79.27,"c86":7,"oliy":12,"b1":7,"b2":3,"bins":[7,6,6,3,0]}],"tot":95,"c86":20},{"f":"Ona tili va adabiyot (O‘zb)","p":[{"n":4,"nb":4,"avg":66.0,"c86":1,"oliy":1,"b1":0,"b2":3,"bins":[1,0,0,2,1]},{"n":13,"nb":13,"avg":71.54,"c86":2,"oliy":3,"b1":1,"b2":9,"bins":[2,2,1,8,0]},{"n":19,"nb":16,"avg":81.5,"c86":6,"oliy":10,"b1":8,"b2":1,"bins":[6,5,4,1,0]},{"n":25,"nb":25,"avg":72.56,"c86":1,"oliy":7,"b1":7,"b2":11,"bins":[1,6,8,10,0]}],"tot":61,"c86":10},{"f":"Rus tili","p":[{"n":5,"nb":5,"avg":62.0,"c86":0,"oliy":0,"b1":0,"b2":5,"bins":[0,0,1,4,0]},{"n":10,"nb":10,"avg":72.8,"c86":0,"oliy":1,"b1":6,"b2":3,"bins":[0,1,7,2,0]},{"n":16,"nb":14,"avg":74.29,"c86":1,"oliy":5,"b1":7,"b2":4,"bins":[1,4,5,4,0]},{"n":28,"nb":28,"avg":76.43,"c86":8,"oliy":6,"b1":6,"b2":16,"bins":[8,3,10,7,0]}],"tot":59,"c86":9},{"f":"Matematika","p":[{"n":2,"nb":2,"avg":90.0,"c86":1,"oliy":2,"b1":0,"b2":0,"bins":[1,1,0,0,0]},{"n":6,"nb":4,"avg":59.0,"c86":1,"oliy":2,"b1":3,"b2":1,"bins":[1,0,1,0,2]},{"n":16,"nb":15,"avg":67.73,"c86":2,"oliy":4,"b1":5,"b2":7,"bins":[2,2,3,3,5]},{"n":8,"nb":7,"avg":77.71,"c86":2,"oliy":3,"b1":3,"b2":2,"bins":[2,1,2,2,0]}],"tot":32,"c86":6},{"f":"Jismoniy tarbiya","p":[{"n":2,"nb":2,"avg":63.0,"c86":0,"oliy":0,"b1":0,"b2":2,"bins":[0,0,0,2,0]},{"n":7,"nb":7,"avg":51.71,"c86":0,"oliy":0,"b1":3,"b2":4,"bins":[0,0,2,3,2]},{"n":22,"nb":20,"avg":79.1,"c86":8,"oliy":13,"b1":3,"b2":6,"bins":[8,4,4,4,0]},{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]}],"tot":31,"c86":8},{"f":"Psixologiya","p":[{"n":1,"nb":1,"avg":70.0,"c86":0,"oliy":0,"b1":0,"b2":1,"bins":[0,0,1,0,0]},{"n":4,"nb":4,"avg":69.0,"c86":0,"oliy":0,"b1":0,"b2":4,"bins":[0,1,1,2,0]},{"n":6,"nb":6,"avg":71.67,"c86":0,"oliy":0,"b1":2,"b2":4,"bins":[0,2,1,3,0]},{"n":10,"nb":10,"avg":82.8,"c86":3,"oliy":2,"b1":5,"b2":3,"bins":[3,4,2,1,0]}],"tot":21,"c86":3},{"f":"Musiqa madaniyati","p":[{"n":3,"nb":3,"avg":74.67,"c86":0,"oliy":2,"b1":0,"b2":1,"bins":[0,2,0,1,0]},{"n":4,"nb":4,"avg":60.75,"c86":0,"oliy":3,"b1":0,"b2":1,"bins":[0,2,0,1,1]},{"n":11,"nb":11,"avg":76.55,"c86":3,"oliy":5,"b1":4,"b2":2,"bins":[3,2,5,1,0]},{"n":1,"nb":1,"avg":69.0,"c86":0,"oliy":0,"b1":0,"b2":1,"bins":[0,0,0,1,0]}],"tot":19,"c86":3},{"f":"Fizika","p":[{"n":2,"nb":1,"avg":86.0,"c86":1,"oliy":2,"b1":0,"b2":0,"bins":[1,0,0,0,0]},{"n":2,"nb":1,"avg":84.0,"c86":0,"oliy":1,"b1":1,"b2":0,"bins":[0,1,0,0,0]},{"n":8,"nb":6,"avg":71.67,"c86":1,"oliy":2,"b1":5,"b2":1,"bins":[1,1,1,3,0]},{"n":4,"nb":3,"avg":76.0,"c86":1,"oliy":1,"b1":0,"b2":3,"bins":[1,1,0,1,0]}],"tot":16,"c86":3},{"f":"Tarix","p":[{"n":4,"nb":4,"avg":69.0,"c86":0,"oliy":0,"b1":2,"b2":2,"bins":[0,0,2,2,0]},{"n":3,"nb":3,"avg":72.67,"c86":1,"oliy":1,"b1":1,"b2":1,"bins":[1,0,1,1,0]},{"n":3,"nb":3,"avg":64.0,"c86":0,"oliy":0,"b1":1,"b2":2,"bins":[0,0,0,3,0]},{"n":6,"nb":6,"avg":74.33,"c86":0,"oliy":2,"b1":3,"b2":1,"bins":[0,2,3,1,0]}],"tot":16,"c86":1},{"f":"O'zbek tili","p":[{"n":4,"nb":4,"avg":73.5,"c86":0,"oliy":0,"b1":0,"b2":4,"bins":[0,1,2,1,0]},{"n":4,"nb":4,"avg":76.0,"c86":1,"oliy":0,"b1":2,"b2":2,"bins":[1,1,0,2,0]},{"n":5,"nb":5,"avg":70.4,"c86":1,"oliy":1,"b1":2,"b2":2,"bins":[1,0,2,2,0]},{"n":2,"nb":2,"avg":71.0,"c86":0,"oliy":0,"b1":1,"b2":1,"bins":[0,0,1,1,0]}],"tot":15,"c86":2},{"f":"Texnologiya (qiz bolalar)","p":[{"n":2,"nb":2,"avg":74.0,"c86":1,"oliy":1,"b1":0,"b2":1,"bins":[1,0,0,1,0]},{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":8,"nb":6,"avg":68.33,"c86":0,"oliy":1,"b1":4,"b2":3,"bins":[0,0,3,3,0]},{"n":4,"nb":4,"avg":72.0,"c86":1,"oliy":1,"b1":1,"b2":2,"bins":[1,0,1,2,0]}],"tot":14,"c86":2},{"f":"Geografiya","p":[{"n":1,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":1,"bins":[0,0,0,0,0]},{"n":3,"nb":3,"avg":62.67,"c86":0,"oliy":0,"b1":0,"b2":3,"bins":[0,0,0,3,0]},{"n":4,"nb":4,"avg":68.0,"c86":0,"oliy":0,"b1":3,"b2":1,"bins":[0,0,2,2,0]},{"n":6,"nb":6,"avg":70.33,"c86":0,"oliy":1,"b1":2,"b2":3,"bins":[0,1,2,3,0]}],"tot":14,"c86":0},{"f":"Biologiya","p":[{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":1,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":1,"b2":0,"bins":[0,0,0,0,0]},{"n":5,"nb":3,"avg":77.33,"c86":1,"oliy":2,"b1":2,"b2":1,"bins":[1,1,0,1,0]},{"n":3,"nb":3,"avg":72.0,"c86":0,"oliy":1,"b1":1,"b2":1,"bins":[0,1,1,1,0]}],"tot":9,"c86":1},{"f":"Kimyo","p":[{"n":1,"nb":1,"avg":60.0,"c86":0,"oliy":0,"b1":0,"b2":1,"bins":[0,0,0,1,0]},{"n":5,"nb":5,"avg":75.6,"c86":1,"oliy":3,"b1":1,"b2":1,"bins":[1,2,1,1,0]},{"n":2,"nb":2,"avg":67.0,"c86":0,"oliy":0,"b1":1,"b2":1,"bins":[0,0,1,1,0]},{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]}],"tot":8,"c86":1},{"f":"Logopediya mashg‘uloti","p":[{"n":1,"nb":1,"avg":70.0,"c86":0,"oliy":0,"b1":1,"b2":0,"bins":[0,0,1,0,0]},{"n":1,"nb":1,"avg":60.0,"c86":0,"oliy":0,"b1":0,"b2":1,"bins":[0,0,0,1,0]},{"n":4,"nb":4,"avg":76.0,"c86":0,"oliy":1,"b1":2,"b2":1,"bins":[0,1,3,0,0]},{"n":2,"nb":2,"avg":70.0,"c86":0,"oliy":0,"b1":2,"b2":0,"bins":[0,0,2,0,0]}],"tot":8,"c86":0},{"f":"Informatika va axborot texnologiyalari","p":[{"n":2,"nb":2,"avg":76.0,"c86":0,"oliy":0,"b1":2,"b2":0,"bins":[0,1,1,0,0]},{"n":2,"nb":2,"avg":73.0,"c86":0,"oliy":1,"b1":0,"b2":1,"bins":[0,1,0,1,0]},{"n":2,"nb":2,"avg":65.0,"c86":0,"oliy":0,"b1":1,"b2":1,"bins":[0,0,1,1,0]},{"n":1,"nb":1,"avg":82.0,"c86":0,"oliy":1,"b1":0,"b2":0,"bins":[0,1,0,0,0]}],"tot":7,"c86":0},{"f":"Texnologiya (oʼgʼil bolalar)","p":[{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":4,"nb":3,"avg":71.33,"c86":0,"oliy":0,"b1":2,"b2":2,"bins":[0,0,2,1,0]},{"n":2,"nb":2,"avg":85.0,"c86":1,"oliy":2,"b1":0,"b2":0,"bins":[1,1,0,0,0]}],"tot":6,"c86":1},{"f":"Tasviriy san‘at va chizmachilik","p":[{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":2,"nb":2,"avg":63.0,"c86":0,"oliy":0,"b1":0,"b2":2,"bins":[0,0,0,2,0]},{"n":4,"nb":4,"avg":67.0,"c86":0,"oliy":0,"b1":1,"b2":3,"bins":[0,0,1,3,0]}],"tot":6,"c86":0},{"f":"Tarbiya","p":[{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":2,"nb":2,"avg":76.0,"c86":0,"oliy":0,"b1":1,"b2":1,"bins":[0,1,1,0,0]},{"n":2,"nb":1,"avg":88.0,"c86":1,"oliy":2,"b1":0,"b2":0,"bins":[1,0,0,0,0]},{"n":2,"nb":2,"avg":91.0,"c86":2,"oliy":1,"b1":0,"b2":1,"bins":[2,0,0,0,0]}],"tot":6,"c86":3},{"f":"Davlat va huquq asoslari","p":[{"n":0,"nb":0,"avg":0,"c86":0,"oliy":0,"b1":0,"b2":0,"bins":[0,0,0,0,0]},{"n":1,"nb":1,"avg":72.0,"c86":0,"oliy":0,"b1":0,"b2":1,"bins":[0,0,1,0,0]},{"n":1,"nb":1,"avg":60.0,"c86":0,"oliy":0,"b1":0,"b2":1,"bins":[0,0,0,1,0]},{"n":3,"nb":3,"avg":72.67,"c86":1,"oliy":1,"b1":0,"b2":2,"bins":[1,0,0,2,0]}],"tot":5,"c86":1}],"top86":[{"fio":"Niyozmetov Sardor Sultan O‘g‘li","sc":"15-maktab","fn":"Matematika","b":98,"tf":"Oliy toifa","p":"2025 Bahor","pid":"2025b"},{"fio":"Otaboyeva Oysha Baxodirovna","sc":"20-maktab","fn":"Psixologiya","b":98,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Abdirimova Umriniso Shuhrat Qizi","sc":"17-maktab","fn":"Psixologiya","b":94,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Ibadullayev Sherzodbek Egamberdiyevich","sc":"Ixtisoslashtirilgan maktab","fn":"Matematika","b":94,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Ismoilova Munira Ro‘ziboy Qizi","sc":"20-maktab","fn":"Rus tili","b":94,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Matchanov Temur Nuraliy O‘g‘li","sc":"Ixtisoslashtirilgan maktab","fn":"Matematika","b":94,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Qadirova Qizlarxon Komuljonovna","sc":"19-maktab","fn":"Ona tili va adabiyot (O‘zb)","b":94,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Sobirov Farhodjon Zohidjonovich","sc":"4-maktab","fn":"Ingliz tili","b":94,"tf":"Oliy toifa","p":"2025 Kuz","pid":"2025k"},{"fio":"Yo‘ldashova Guldona Ollaberganovna","sc":"7-maktab","fn":"Ona tili va adabiyot (O‘zb)","b":94,"tf":"Oliy toifa","p":"2025 Kuz","pid":"2025k"},{"fio":"Axmedova Munisaxon Shermat Qizi","sc":"2-maktab","fn":"Rus tili","b":92,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Axmedova Shoira Sultonboyevna","sc":"Ixtisoslashtirilgan maktab","fn":"Ingliz tili","b":92,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Babajonova Dilfuza Maqsudbekovna","sc":"Ixtisoslashtirilgan maktab","fn":"Ingliz tili","b":92,"tf":"Oliy toifa","p":"2025 Kuz","pid":"2025k"},{"fio":"Bobojonova Ro‘za Shonazar Qizi","sc":"9-maktab","fn":"Ingliz tili","b":92,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Jabbarova Dilafro‘z Ilhamovna","sc":"9-maktab","fn":"Ingliz tili","b":92,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Karimboyeva Sevara Alibek Qizi","sc":"8-maktab","fn":"Ingliz tili","b":92,"tf":"Oliy toifa","p":"2025 Bahor","pid":"2025b"},{"fio":"Madaminova Elmira Maqsudbek Qizi","sc":"8-maktab","fn":"Ona tili va adabiyot (O‘zb)","b":92,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Qurbonboyev Mardonbek Ro‘zimovich","sc":"9-maktab","fn":"Tarbiya","b":92,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Xojixonova Kumush Odilbekovna","sc":"Ixtisoslashtirilgan maktab","fn":"Matematika","b":92,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Xo‘jayeva Sadoqat Drumbayevna","sc":"1-maktab","fn":"Ona tili va adabiyot (O‘zb)","b":92,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Zateyeva Yelena Olegovna","sc":"2-maktab","fn":"Rus tili","b":92,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Abdrimov Quvonchbek Farhod O‘g‘li","sc":"9-maktab","fn":"Jismoniy tarbiya","b":91,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Olimov Inomjon Saidjon O‘g‘li","sc":"Ixtisoslashtirilgan maktab","fn":"Musiqa madaniyati","b":91,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Amanqlicheva Gulayim Yoldashevna","sc":"16-maktab","fn":"Rus tili","b":90,"tf":"2-toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Batirova Oysulton G‘ofur Qizi","sc":"20-maktab","fn":"Boshlang'ich ta'lim","b":90,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Matmurotov Quvandiq Ibodullayevich","sc":"Ixtisoslashtirilgan maktab","fn":"Fizika","b":90,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Matyakubov Xurshid Iskandarovich","sc":"4-maktab","fn":"Jismoniy tarbiya","b":90,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Nurullayeva Nozimaxon Sharofaddin Qizi","sc":"2-maktab","fn":"O'zbek tili","b":90,"tf":"1-toifa","p":"2025 Kuz","pid":"2025k"},{"fio":"Rimbayeva Barno Qosimboy Qizi","sc":"6-maktab","fn":"Ingliz tili","b":90,"tf":"1-toifa","p":"2025 Bahor","pid":"2025b"},{"fio":"Ro‘zibayeva Bonu Nizomjon Qizi","sc":"9-maktab","fn":"Tarbiya","b":90,"tf":"2-toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Ruzmatova Dilnoza Maxmudovna","sc":"1-maktab","fn":"Ingliz tili","b":90,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Sultonova Ma’mura Quvondiq Qizi","sc":"7-maktab","fn":"Ingliz tili","b":90,"tf":"Oliy toifa","p":"2025 Bahor","pid":"2025b"},{"fio":"Yuldashova Feruza Pulatovna","sc":"20-maktab","fn":"Texnologiya (o‘g‘il bolalar)","b":90,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Masharipov G‘ayrat Shokir O‘g‘li","sc":"8-maktab","fn":"Jismoniy tarbiya","b":89,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Ahmedova Zevar Egamberdiyevna","sc":"19-maktab","fn":"Tarbiya","b":88,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Atamuratov O‘tkir Radjabovich","sc":"4-maktab","fn":"Fizika","b":88,"tf":"2-toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Axmedova Shoira Sultonboyevna","sc":"Ixtisoslashtirilgan maktab","fn":"Ingliz tili","b":88,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Babanazarova Mohidil Rustam Qizi","sc":"10-maktab","fn":"Ingliz tili","b":88,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Komiljonova Ma’mura Qudrat Qizi","sc":"2-maktab","fn":"Ingliz tili","b":88,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Matmuratov Izzatbek Oybek O‘g‘li","sc":"8-maktab","fn":"Matematika","b":88,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Niyozmetova Sadoqat Rustam Qizi","sc":"18-maktab","fn":"Ingliz tili","b":88,"tf":"1-toifa","p":"2025 Bahor","pid":"2025b"},{"fio":"Pirnazarova Nozimaxon Ergash Qizi","sc":"4-maktab","fn":"Boshlang'ich ta'lim","b":88,"tf":"1-toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Pollikova Gulbaxar Ilmuratovna","sc":"11-maktab","fn":"Rus tili","b":88,"tf":"2-toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Rajabova Marg‘uba Kuranbayevna","sc":"2-maktab","fn":"Texnologiya (qiz bolalar)","b":88,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Rajabova Soliyajon Baxtiyorovna","sc":"19-maktab","fn":"Ona tili va adabiyot (O‘zb)","b":88,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Ro‘zmetov Javlonbek Rustamovich","sc":"4-maktab","fn":"Texnologiya (oʼgʼil bolalar)","b":88,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Sariyev Omarbek Karimovich","sc":"11-maktab","fn":"Ingliz tili","b":88,"tf":"Oliy toifa","p":"2025 Bahor","pid":"2025b"},{"fio":"Xaytbayeva Mexriniso Ravshan Kizi","sc":"4-maktab","fn":"Boshlang'ich ta'lim","b":88,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Yarasheva Navro‘za Murod Qizi","sc":"17-maktab","fn":"Boshlang'ich ta'lim","b":88,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Yarashov Mardonbek Saparbayevich","sc":"1-maktab","fn":"Jismoniy tarbiya","b":88,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Kuryazov Alisher Azimboyevich","sc":"14-maktab","fn":"Jismoniy tarbiya","b":87,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Raxmanov Alisher Baxodirovich","sc":"Ixtisoslashtirilgan maktab","fn":"Jismoniy tarbiya","b":87,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Atabayeva Farangiz Nodirbek Qizi","sc":"2-maktab","fn":"Psixologiya","b":86,"tf":"1-toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Bekchanova Gulnoza Sadullayevna","sc":"1-maktab","fn":"Rus tili","b":86,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Eshniyazov Alijon Maxmudovich","sc":"21-maktab","fn":"Matematika","b":86,"tf":"Oliy toifa","p":"2025 Kuz","pid":"2025k"},{"fio":"Ibodullayeva Ma’mura Turaboy Qizi","sc":"21-maktab","fn":"Ona tili va adabiyot (O‘zb)","b":86,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Jumabayeva Sumbula Ismailovna","sc":"2-maktab","fn":"Boshlang'ich ta'lim","b":86,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Jumaniyozova Gulnoza Davronboy Qizi","sc":"1-maktab","fn":"Rus tili","b":86,"tf":"1-toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Karimboyeva Sevara Alibek Qizi","sc":"8-maktab","fn":"Ingliz tili","b":86,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Mahmudova Masturabonu Raximbergan Qizi","sc":"8-maktab","fn":"Tarix","b":86,"tf":"Oliy toifa","p":"2025 Kuz","pid":"2025k"},{"fio":"Masharipova Elmira Xudayorovna","sc":"2-maktab","fn":"O'zbek tili","b":86,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Masharipova Shoxista Otabek Qizi","sc":"20-maktab","fn":"Ingliz tili","b":86,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Matkarimova Lutfiya G‘ofurovna","sc":"8-maktab","fn":"Biologiya","b":86,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Matkurbanova Guli Po‘lat Qizi","sc":"21-maktab","fn":"Ingliz tili","b":86,"tf":"1-toifa","p":"2025 Bahor","pid":"2025b"},{"fio":"Nazarova Gulbohor Matkarimovna","sc":"20-maktab","fn":"Davlat va huquq asoslari","b":86,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Ollaberganov Azamat Davronbek O‘g‘li","sc":"20-maktab","fn":"Kimyo","b":86,"tf":"Oliy toifa","p":"2025 Kuz","pid":"2025k"},{"fio":"Otajonova Shoira Ollayarovna","sc":"4-maktab","fn":"Rus tili","b":86,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Qilichova Minura Marks Qizi","sc":"8-maktab","fn":"Boshlang'ich ta'lim","b":86,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Qodirova Gulgina Javlonbek Qizi","sc":"1-maktab","fn":"Boshlang'ich ta'lim","b":86,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Rajabova Marg‘uba Kuranbayevna","sc":"2-maktab","fn":"Texnologiya (qiz bolalar)","b":86,"tf":"Oliy toifa","p":"2025 Bahor","pid":"2025b"},{"fio":"Rajabova Nilufar Baxodirovna","sc":"9-maktab","fn":"Musiqa madaniyati","b":86,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Rajabova Soliyajon Baxtiyorovna","sc":"19-maktab","fn":"Ona tili va adabiyot (O‘zb)","b":86,"tf":"Oliy toifa","p":"2025 Bahor","pid":"2025b"},{"fio":"Raximova Shirin Rustamovna","sc":"1-maktab","fn":"Ona tili va adabiyot (O‘zb)","b":86,"tf":"1-toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Ro‘zibayev Oybek Madiyarovich","sc":"17-maktab","fn":"Fizika","b":86,"tf":"Oliy toifa","p":"2025 Bahor","pid":"2025b"},{"fio":"Ro‘zimova Salima Madrahimovna","sc":"8-maktab","fn":"Ona tili va adabiyot (O‘zb)","b":86,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Ro‘zmatova Maftuna Maksad Qizi","sc":"9-maktab","fn":"Jismoniy tarbiya","b":86,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Ruzmetova Roza Ravshanbekovna","sc":"2-maktab","fn":"Boshlang'ich ta'lim","b":86,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Sariyev Omarbek Karimovich","sc":"11-maktab","fn":"Ingliz tili","b":86,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Sherimbetov Ahmadjon Kamiljon O‘g‘li","sc":"15-maktab","fn":"Ona tili va adabiyot (O‘zb)","b":86,"tf":"Oliy toifa","p":"2025 Kuz","pid":"2025k"},{"fio":"Sobirov Qadamboy Sultonboy O‘g‘li","sc":"PRIME xususiy maktabi","fn":"Ingliz tili","b":86,"tf":"Oliy toifa","p":"2025 Bahor","pid":"2025b"},{"fio":"Sultonova Dilnoza Sardorbek Qizi","sc":"6-maktab","fn":"Musiqa madaniyati","b":86,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Sultonova Mahliyo Soxi Qizi","sc":"8-maktab","fn":"Jismoniy tarbiya","b":86,"tf":"Oliy toifa","p":"2026 Bahor","pid":"2026b"},{"fio":"Sultonova Marjona Xayriddin Qizi","sc":"17-maktab","fn":"Rus tili","b":86,"tf":"2-toifa","p":"2026 Kuz","pid":"2026k"},{"fio":"Xasanova Yulduzxon O‘ktamovna","sc":"20-maktab","fn":"Ingliz tili","b":86,"tf":"Oliy toifa","p":"2026 Kuz","pid":"2026k"}],"cur":{"ped":1250,"teach":1141,"mut":392,"b2":325,"amalda":830,"b1":270,"oliy":263,"muddati":28},"asof":"16.12.2026"};
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var fmt=function(n){return n==null?'0':Number(n).toLocaleString('ru-RU')};
+var fmtD=function(n){return Number(n).toFixed(2).replace('.',',')};
+var pct=function(a,b){return b?(a/b*100):0};
+var fp=function(a,b){return pct(a,b).toFixed(1).replace('.',',')+'%'};
+var P=DATA.periods, S=DATA.schools, C=DATA.cur;
+var PL=['2025 Bahor','2025 Kuz','2026 Bahor','2026 Kuz'];
+var avgCell=function(x){return x.n?'<b>'+fmt(x.n)+'</b> / '+(x.nb?fmtD(x.avg):'—'):'<span class="ot-small">—</span>'};
+var avgPill=function(a){if(!a)return '—';return '<span class="ot-pill '+(a>=75?'hi':a>=65?'md':'lo')+'">'+fmtD(a)+'</span>'};
+var num=function(n){var m=/\d+/.exec(n);return m?parseInt(m[0],10):9999};
+$('#asof').textContent=DATA.asof;
+
+/* KPI */
+(function(){
+var a=P[3],b=P[1];
+var d=a.avg-b.avg, tot86=DATA.top86.length, teach=C.ped;
+var tf=C.oliy+C.b1+C.b2;
+var items=[
+['#1d4ed8','fa-chart-line','2026 Kuz oʻrtacha ball',fmtD(a.avg),(d>=0?'<em class="up">▲ +':'<em class="dn">▼ ')+fmtD(d)+' (2025 Kuz bilan)</em>'],
+['#16a34a','fa-trophy','86+ ball (4 davr)',fmt(tot86)+' nafar','<em class="eq">2026 Kuzda: '+a.c86+' nafar</em>'],
+['#7c3aed','fa-medal','Oliy va 1-toifa',fmt(C.oliy+C.b1),'<em class="eq">pedagoglarning '+fp(C.oliy+C.b1,teach)+'</em>'],
+['#d97706','fa-users','Pedagoglar soni',fmt(teach),'<em class="eq">toifali: '+fp(tf,teach)+'</em>'],
+['#dc2626','fa-hourglass-end','Muddati oʻtgan toifa',fmt(C.muddati),'<em class="dn">yangilash kerak</em>']];
+$('#kpis').innerHTML=items.map(function(i){return '<div class="ot-kpi" style="--c:'+i[0]+'"><small><i class="fa-solid '+i[1]+'"></i> '+i[2]+'</small><b>'+i[3]+'</b>'+i[4]+'</div>'}).join('');
+})();
+
+/* Umumiy */
+(function(){
+var max=Math.max.apply(null,P.map(function(p){return p.avg}))||1;
+var min=Math.min.apply(null,P.map(function(p){return p.avg}));
+var lo=Math.max(0,Math.floor(min-8));
+$('#avgBars').innerHTML=P.map(function(p,i){
+var w=Math.max(4,(p.avg-lo)/(100-lo)*100);
+var prev=i?p.avg-P[i-1].avg:null;
+return '<div class="ot-row"><b>'+p.label+'</b><div class="ot-track"><div class="ot-fill" style="width:'+w+'%;--c:'+(i===3?'#f59e0b':'#2563eb')+'"></div></div><span class="ot-val">'+fmtD(p.avg)+(prev==null?'':'<small class="'+(prev>=0?'up':'dn')+'">'+(prev>=0?'+':'')+fmtD(prev)+'</small>')+'</span></div>'}).join('');
+var m86=Math.max.apply(null,P.map(function(p){return p.c86}))||1;
+$('#c86Bars').innerHTML=P.map(function(p,i){
+return '<div class="ot-row"><b>'+p.label+'</b><div class="ot-track"><div class="ot-fill" style="width:'+Math.max(3,p.c86/m86*100)+'%;--c:'+(i===3?'#f59e0b':'#16a34a')+'"></div></div><span class="ot-val">'+p.c86+' nafar<small class="eq">'+fp(p.c86,p.nb)+'</small></span></div>'}).join('');
+})();
+
+/* Davrlar */
+(function(){
+var cols=[['86+ ball','#15803d'],['80–85','#2563eb'],['70–79','#0891b2'],['60–69','#d97706'],['< 60','#dc2626']];
+$('#pcards').innerHTML=P.map(function(p,i){
+var t=p.nb||1;
+return '<div class="at-pc'+(i===3?' latest':'')+'"><div class="at-ph"><div><h3>'+p.label+'</h3><small>'+p.sub+'</small></div><span class="at-bg">'+(i===3?'Joriy davr':(i+1)+'-davr')+'</span></div>'+
+'<div class="at-ps"><div><span>Ishtirokchi</span><b>'+fmt(p.n)+'</b></div><div><span>Oʻrtacha ball</span><b>'+fmtD(p.avg)+'</b></div><div><span>86+ ball</span><b style="color:#15803d">'+p.c86+'</b></div><div><span>Oliy / 1-toifa</span><b>'+p.oliy+' / '+p.b1+'</b></div></div>'+
+cols.map(function(c,k){return '<div class="at-br"><span>'+c[0]+'</span><div class="ot-track"><div class="ot-fill" style="width:'+(p.bins[k]/t*100)+'%;--c:'+c[1]+'"></div></div><b>'+p.bins[k]+'</b></div>'}).join('')+'</div>'}).join('');
+var rows=[
+['Ishtirokchilar (unikal)',function(p){return fmt(p.n)}],
+['Ball kiritilganlar',function(p){return fmt(p.nb)}],
+['Oʻrtacha ball',function(p){return '<b>'+fmtD(p.avg)+'</b>'}],
+['86 va undan yuqori ball',function(p){return '<span class="ot-pill hi">'+p.c86+'</span>'}],
+['Ulush: 86+ / ball kiritilganlar',function(p){return fp(p.c86,p.nb)}],
+['70+ ball toʻplaganlar',function(p){return fmt(p.bins[0]+p.bins[1]+p.bins[2])}],
+['Oliy toifa',function(p){return fmt(p.oliy)}],
+['Birinchi toifa',function(p){return fmt(p.b1)}],
+['Ikkinchi toifa',function(p){return fmt(p.b2)}]];
+$('#cmpT').innerHTML='<thead><tr><th>№</th><th class="l">Koʻrsatkich</th>'+PL.map(function(l){return '<th>'+l+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td class="l">'+r[0]+'</td>'+P.map(function(p){return '<td>'+r[1](p)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>';
+})();
+
+/* Maktablar */
+var topBySc={};DATA.top86.forEach(function(t){(topBySc[t.sc]=topBySc[t.sc]||[]).push(t)});
+function scCur(s){var c=s.cur;return {tf:(c.oliy||0)+(c.b1||0)+(c.b2||0),ped:c.ped||0}}
+function drawSc(){
+var q=$('#qSc').value.trim().toLowerCase(), s=$('#sSc').value;
+var list=S.filter(function(x){return !q||x.n.toLowerCase().indexOf(q)>-1});
+var sorts={avg4:function(a,b){return b.p[3].avg-a.p[3].avg},c86:function(a,b){return b.c86-a.c86||b.p[3].avg-a.p[3].avg},oliy:function(a,b){return (b.cur.oliy||0)-(a.cur.oliy||0)},share:function(a,b){return pct(scCur(b).tf,scCur(b).ped)-pct(scCur(a).tf,scCur(a).ped)},num:function(a,b){return num(a.n)-num(b.n)||(a.n<b.n?-1:1)}};
+list.sort(sorts[s]);
+$('#tbSc').innerHTML=list.map(function(x,i){
+var c=x.cur;
+return '<tr class="m" data-i="'+S.indexOf(x)+'"><td>'+(i+1)+'</td><td class="l">'+esc(x.n)+'</td>'+x.p.map(function(p){return '<td>'+avgCell(p)+'</td>'}).join('')+'<td>'+(x.c86?'<span class="ot-pill hi">'+x.c86+'</span>':'<span class="ot-small">0</span>')+'</td><td>'+(c.oliy||0)+' / '+(c.b1||0)+'</td></tr>'}).join('')||'<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">Hech narsa topilmadi</td></tr>';
+}
+$('#tbSc').addEventListener('click',function(e){
+var tr=e.target.closest('tr.m'); if(!tr)return;
+var nx=tr.nextElementSibling;
+if(nx&&nx.classList.contains('det')){nx.remove();return}
+var x=S[+tr.getAttribute('data-i')],c=x.cur,names=topBySc[x.n]||[];
+var h='<div class="at-det">'+x.p.map(function(p,k){return '<div class="bx"><h5>'+PL[k]+'</h5><div><span>Ishtirokchi</span><b>'+p.n+'</b></div><div><span>Oʻrtacha ball</span><b>'+(p.nb?fmtD(p.avg):'—')+'</b></div><div><span>86+ ball</span><b>'+p.c86+'</b></div><div><span>Oliy / 1 / 2-toifa</span><b>'+p.oliy+' / '+p.b1+' / '+p.b2+'</b></div></div>'}).join('')+
+'<div class="bx"><h5>Amaldagi tarkib</h5><div><span>Pedagoglar</span><b>'+(c.ped||0)+'</b></div><div><span>Oliy / 1 / 2-toifa</span><b>'+(c.oliy||0)+' / '+(c.b1||0)+' / '+(c.b2||0)+'</b></div><div><span>Toifasiz</span><b>'+(c.mut||0)+'</b></div><div><span>Muddati oʻtgan</span><b>'+(c.muddati||0)+'</b></div></div></div>';
+if(names.length)h+='<div class="at-names"><b>86+ ball olganlar ('+names.length+'):</b><br>'+names.map(function(t){return '<span>'+esc(t.fio)+' · '+t.b+'</span>'}).join('')+'</div>';
+var d=document.createElement('tr');d.className='det';d.innerHTML='<td colspan="8">'+h+'</td>';tr.parentNode.insertBefore(d,nx);
+});
+$('#qSc').addEventListener('input',drawSc);$('#sSc').addEventListener('change',drawSc);drawSc();
+
+/* Fanlar */
+function drawFn(){
+var q=$('#qFn').value.trim().toLowerCase(), s=$('#sFn').value;
+var list=DATA.fans.filter(function(x){return !q||x.f.toLowerCase().indexOf(q)>-1});
+var sorts={avg4:function(a,b){return (b.p[3].avg||0)-(a.p[3].avg||0)},tot:function(a,b){return b.tot-a.tot},c86:function(a,b){return b.c86-a.c86||b.tot-a.tot}};
+list.sort(sorts[s]);
+$('#tbFn').innerHTML=list.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td class="l">'+esc(x.f)+'</td>'+x.p.map(function(p){return '<td>'+avgCell(p)+'</td>'}).join('')+'<td>'+(x.c86?'<span class="ot-pill hi">'+x.c86+'</span>':'<span class="ot-small">0</span>')+'</td><td><b>'+x.tot+'</b></td></tr>'}).join('')||'<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">Hech narsa topilmadi</td></tr>';
+}
+$('#qFn').addEventListener('input',drawFn);$('#sFn').addEventListener('change',drawFn);drawFn();
+
+/* 86+ */
+var flt='all';
+(function(){
+var opts=[['all','Barchasi ('+DATA.top86.length+')']].concat(P.map(function(p){return [p.id,p.label+' ('+p.c86+')']}));
+$('#fl').innerHTML=opts.map(function(o){return '<button data-f="'+o[0]+'"'+(o[0]==='all'?' class="on"':'')+'>'+o[1]+'</button>'}).join('');
+$('#fl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;flt=b.getAttribute('data-f');$$('#fl button').forEach(function(x){x.classList.toggle('on',x===b)});drawTop()});
+})();
+function drawTop(){
+var q=$('#qTop').value.trim().toLowerCase();
+var list=DATA.top86.filter(function(t){return (flt==='all'||t.pid===flt)&&(!q||(t.fio+' '+t.sc+' '+t.fn).toLowerCase().indexOf(q)>-1)});
+$('#tbTop').innerHTML=list.map(function(t,i){return '<tr><td>'+(i+1)+'</td><td class="l">'+esc(t.fio)+'</td><td class="l">'+esc(t.sc)+'</td><td class="l">'+esc(t.fn)+'</td><td>'+esc(t.tf)+'</td><td>'+esc(t.p)+'</td><td><span class="ot-pill hi">'+t.b+'</span></td></tr>'}).join('')||'<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">Hech narsa topilmadi</td></tr>';
+$('#topNote').textContent='Koʻrsatilmoqda: '+list.length+' ta yozuv. Bir pedagog bir necha davrda 86+ ball olgan boʻlsa, har bir davrda alohida koʻrsatiladi.';
+}
+$('#qTop').addEventListener('input',drawTop);drawTop();
+
+/* Amaldagi toifa */
+(function(){
+var tot=C.ped;
+$('#curSub').textContent='Jami '+fmt(tot)+' nafar pedagog (16.12.2026)';
+var items=[['Oliy toifa',C.oliy,'#7c3aed'],['Birinchi toifa',C.b1,'#2563eb'],['Ikkinchi toifa',C.b2,'#0891b2'],['Toifasiz',C.mut,'#94a3b8']];
+var mx=Math.max.apply(null,items.map(function(i){return i[1]}))||1;
+$('#curBars').innerHTML=items.map(function(i){return '<div class="ot-row"><b>'+i[0]+'</b><div class="ot-track"><div class="ot-fill" style="width:'+Math.max(2,i[1]/mx*100)+'%;--c:'+i[2]+'"></div></div><span class="ot-val">'+fmt(i[1])+'<small class="eq">'+fp(i[1],tot)+'</small></span></div>'}).join('');
+var tf=C.oliy+C.b1+C.b2, ok=C.amalda;
+var st=[['Amalda (jami)',ok,'#16a34a'],['Muddati oʻtgan',C.muddati,'#dc2626']];
+$('#curState').innerHTML=st.map(function(i){return '<div class="ot-row"><b>'+i[0]+'</b><div class="ot-track"><div class="ot-fill" style="width:'+Math.max(2,pct(i[1],tf))+'%;--c:'+i[2]+'"></div></div><span class="ot-val">'+fmt(i[1])+'<small class="eq">'+fp(i[1],tf)+'</small></span></div>'}).join('')+'<p class="ot-note">Toifasi bor pedagoglar: '+fmt(tf)+' nafar. „Amalda“ ga muddatsiz toifalar ham kiradi.</p>';
+var rows=S.slice().sort(function(a,b){return pct(scCur(b).tf,scCur(b).ped)-pct(scCur(a).tf,scCur(a).ped)});
+$('#tbCur').innerHTML=rows.map(function(x,i){var c=x.cur,p=c.ped||0;
+var bar='<div class="at-stack"><i style="width:'+pct(c.oliy||0,p)+'%;background:#7c3aed"></i><i style="width:'+pct(c.b1||0,p)+'%;background:#2563eb"></i><i style="width:'+pct(c.b2||0,p)+'%;background:#0891b2"></i><i style="width:'+pct(c.mut||0,p)+'%;background:#cbd5e1"></i></div>';
+var sh=pct(scCur(x).tf,p);
+return '<tr><td>'+(i+1)+'</td><td class="l">'+esc(x.n)+'</td><td>'+p+'</td><td>'+(c.oliy||0)+'</td><td>'+(c.b1||0)+'</td><td>'+(c.b2||0)+'</td><td>'+(c.mut||0)+'</td><td>'+((c.muddati||0)?'<span class="ot-pill lo">'+c.muddati+'</span>':'<span class="ot-small">0</span>')+'</td><td class="l">'+bar+'</td><td><span class="ot-pill '+(sh>=75?'hi':sh>=60?'md':'lo')+'">'+sh.toFixed(1).replace('.',',')+'%</span></td></tr>'}).join('');
+})();
+
+/* Xulosa */
+(function(){
+var a=P[3],b=P[1],c=P[2],items=[];
+var d=a.avg-b.avg;
+items.push(['#1d4ed8','fa-arrow-trend-up','Oʻrtacha ball',
+'2025 Kuzda '+fmtD(b.avg)+' edi, 2026 Kuzda '+fmtD(a.avg)+' ('+(d>=0?'+':'')+fmtD(d)+' ball). 2026 Bahorda '+fmtD(c.avg)+' boʻlgan.']);
+items.push(['#16a34a','fa-trophy','86+ ball (ustama)',
+'2025 Kuzda '+b.c86+' nafar, 2026 Kuzda '+a.c86+' nafar ('+(b.c86?(a.c86/b.c86).toFixed(1).replace('.',','):'—')+' barobar). 2026 Kuzda ball kiritilganlarning '+fp(a.c86,a.nb)+' ini tashkil etdi.']);
+items.push(['#0891b2','fa-chart-simple','70+ ball toʻplaganlar',
+'2026 Kuzda '+(a.bins[0]+a.bins[1]+a.bins[2])+' nafar ('+fp(a.bins[0]+a.bins[1]+a.bins[2],a.nb)+'), 2025 Kuzda '+(b.bins[0]+b.bins[1]+b.bins[2])+' nafar ('+fp(b.bins[0]+b.bins[1]+b.bins[2],b.nb)+').']);
+var ranked=S.filter(function(x){return x.p[3].nb>=5}).sort(function(x,y){return y.p[3].avg-x.p[3].avg});
+if(ranked.length>=3){var t=ranked[0],l=ranked[ranked.length-1];
+items.push(['#7c3aed','fa-school','Maktablar (2026 Kuz, kamida 5 ball kiritilgan)',
+'Eng yuqori oʻrtacha ball: '+t.n+' ('+fmtD(t.p[3].avg)+'); eng pastki: '+l.n+' ('+fmtD(l.p[3].avg)+'). Oʻrtacha ball farqi '+fmtD(t.p[3].avg-l.p[3].avg)+' ball.']);}
+var s86=S.slice().sort(function(x,y){return y.c86-x.c86}).slice(0,3).filter(function(x){return x.c86>0});
+if(s86.length)items.push(['#15803d','fa-medal','86+ ball boʻyicha yetakchi maktablar','4 davr jami: '+s86.map(function(x){return x.n+' ('+x.c86+')'}).join(', ')+'.']);
+var fr=DATA.fans.filter(function(x){return x.p[3].nb>=5}).sort(function(x,y){return y.p[3].avg-x.p[3].avg});
+if(fr.length>=2)items.push(['#ea580c','fa-book-open','Fanlar (2026 Kuz, kamida 5 ball kiritilgan)','Eng yuqori oʻrtacha ball: '+fr[0].f+' ('+fmtD(fr[0].p[3].avg)+'); eng pastki: '+fr[fr.length-1].f+' ('+fmtD(fr[fr.length-1].p[3].avg)+').']);
+var tf=C.oliy+C.b1+C.b2;
+items.push(['#d97706','fa-users','Amaldagi toifa tarkibi','Pedagoglarning '+fp(C.oliy+C.b1,C.ped)+' i Oliy yoki 1-toifali; '+fp(C.mut,C.ped)+' ('+fmt(C.mut)+' nafar) toifasiz. Toifasi bor '+fmt(tf)+' nafardan '+fmt(C.muddati)+' nafarining hujjat muddati oʻtgan.']);
+$('#concl').innerHTML=items.map(function(i){return '<li style="--c:'+i[0]+'"><i class="fa-solid '+i[1]+'"></i><div><b>'+i[2]+'</b><span>'+esc(i[3])+'</span></div></li>'}).join('');
+})();
+
+/* UI */
+$('#burger').addEventListener('click',function(){$('#menu').classList.toggle('open')});
+var prog=$('#otProg'), topBtn=$('#otTop'), links=$$('#pills a'), secs=links.map(function(a){return $(a.getAttribute('href'))});
+function onScroll(){
+var d=document.documentElement,h=d.scrollHeight-innerHeight,y=pageYOffset||d.scrollTop||0;
+prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')'; topBtn.classList.toggle('show',y>400);
+var cur=0; secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<180)cur=i});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+topBtn.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>

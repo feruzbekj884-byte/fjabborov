@@ -54,6 +54,7 @@ const PAGES = [
 // Alohida HTML sahifalar
 const EXTRA_PAGES = [
   { href: "/olimpiada-tahlil.html", title: "Olimpiada natijalari tahlili" },
+  { href: "/attestatsiya-tahlil.html", title: "Attestatsiya tahlili" },
   { href: "/taqsimot.html", title: "Dars soatlari taqsimoti" }
 ];
 const VIEW_IDS = new Set(["home", "news", "xizmatlar", ...PAGES.map((p) => p.id)]);
@@ -203,6 +204,7 @@ function renderHome(D) {
     { title: "OTMga kirish ballari 2026", icon: "fa-building-columns", color: "green", badge: "Yangi", link: "otm-ballari" },
     { title: "G'oliblar va ustozlar", icon: "fa-trophy", color: "orange", link: "goliblar" },
     { title: "Olimpiada grafigi", icon: "fa-calendar-days", color: "sky", link: "grafik" },
+    { title: "Attestatsiya tahlili", icon: "fa-certificate", color: "blue", badge: "Yangi", link: "/attestatsiya-tahlil.html" },
     { title: "Dars soatlari taqsimoti", icon: "fa-table-cells", color: "purple", link: "/taqsimot.html" },
     { title: "Yangi baholash tizimi", icon: "fa-star", color: "teal", link: "yangi-baholash" }
   ];
