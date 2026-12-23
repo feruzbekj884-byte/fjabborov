@@ -41,6 +41,7 @@ const PAGES = [
   { id: "directions", title: "Asosiy yo'nalishlar", icon: "fa-compass" },
   { id: "rasmiy", title: "Olimpiadalar ro'yxati", icon: "fa-list-check" },
   { id: "hududiy", title: "Hududiy bosqich natijalari", icon: "fa-ranking-star" },
+  { id: "tuman-bosqichi", title: "Tuman bosqichi natijalari", icon: "fa-chart-column" },
   { id: "hujjatlar", title: "Ta'limga oid rasmiy hujjatlar", icon: "fa-file-contract" },
   { id: "goliblar", title: "G'oliblar va ustozlar", icon: "fa-trophy" },
   { id: "olimpiada", title: "Olimpiada natijalari", icon: "fa-square-poll-vertical" },
@@ -77,6 +78,7 @@ function route() {
   if (view === "otm-ballari" && window.OtmBallari) window.OtmBallari.mount($("#otmBallariApp"));
   if (view === "hujjatlar" && window.Hujjatlar) window.Hujjatlar.mount($("#hujjatlarApp"));
   if (view === "hududiy" && window.Hududiy) window.Hududiy.mount($("#hududiyApp"), { district: hdDistrict() });
+  if (view === "tuman-bosqichi" && window.TumanBosqich) window.TumanBosqich.mount($("#tumanBosqichApp"), { district: hdDistrict() });
   const page = PAGES.find((p) => p.id === view);
   const S = (DATA && DATA.site) || {};
   document.title = (view === "home" ? "" : (page ? page.title : view === "news" ? "Yangilik" : "Barcha xizmatlar") + " | ") + (S.portalName || S.author || "Ta'lim portali");
@@ -199,6 +201,7 @@ function renderHome(D) {
   const H = D.home || {};
   // Xizmat kartalari
   const own = [
+    { title: "Tuman bosqichi natijalari (Xorazm)", icon: "fa-chart-column", color: "blue", badge: "Yangi", link: "tuman-bosqichi" },
     { title: "Hududiy bosqich natijalari", icon: "fa-medal", color: "amber", badge: "Yangi", link: "hududiy" },
     { title: "Ta'limga oid rasmiy hujjatlar", icon: "fa-file-contract", color: "blue", badge: "105 ta", link: "hujjatlar" },
     { title: "OTMga kirish ballari 2026", icon: "fa-building-columns", color: "green", badge: "Yangi", link: "otm-ballari" },
